@@ -1,8 +1,8 @@
-@font-face{font-family:Inter;src:url(./inter_regular.woff2?v=10) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(./inter_medium.woff2?v=10) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Inter;src:url(./inter_semibold.woff2?v=10) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Inter;src:url(./inter_bold.woff2?v=10) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Inter;src:url(./inter_extrabold.woff2?v=10) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Inter;src:url(./inter_regular.woff2?v=11) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(./inter_medium.woff2?v=11) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(./inter_semibold.woff2?v=11) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(./inter_bold.woff2?v=11) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(./inter_extrabold.woff2?v=11) format("woff2");font-weight:800;font-display:swap}
 :root {
   color-scheme:light; --bg:#e4f1ed;--glass:#ffffffd8;--sheet:#f4faf8;--edge:#ffffffe6;--ink:#082522;--muted:#45605b;
   --sep:#08322d21;--accent:#007a75;--grad:linear-gradient(155deg,#1bb8ac,#00726c);--sel:#0c3b36;--contrast:white;--fill:#08504814;
@@ -80,7 +80,7 @@ a,.accent,.back{color:var(--accent)}
 .directory{height:100vh;height:100dvh}
 .search{padding:15px;margin:10px 0 12px;gap:8px;color:var(--muted);border-radius:20px}
 input{outline:0;flex:1;color:var(--ink)}
-.roster{position:relative;flex:1;min-height:0}
+.roster{user-select:none;-webkit-user-select:none;position:relative;flex:1;min-height:0}
 .results{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
 .results::-webkit-scrollbar{display:none}
 .thumb{position:absolute;right:-12px;top:0;width:44px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}

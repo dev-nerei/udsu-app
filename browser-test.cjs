@@ -59,6 +59,16 @@ async function run(){
     await page.waitForFunction(()=>document.querySelector('.results').scrollTop>500 && document.querySelector('.thumb.held b')?.textContent)
     await shot('roster')
     await page.mouse.up()
+    assert.equal(await page.evaluate(()=>getSelection().toString()),'')
+    const scrollPosition=await page.locator('.results').evaluate(el=>el.scrollTop)
+    await page.locator('.results').evaluate(el=>{
+      const r=el.getBoundingClientRect()
+      document.elementFromPoint(r.left+70,r.top+80).closest('button').click()
+    })
+    await page.waitForSelector('.page-details')
+    await click('.back')
+    await page.waitForSelector('.results')
+    assert(Math.abs(await page.locator('.results').evaluate(el=>el.scrollTop)-scrollPosition)<2)
     await page.fill('#search','Иванов Александр')
     await page.waitForSelector('.thumb[hidden]',{state:'attached'})
     await page.waitForSelector('[data-person]')
@@ -124,7 +134,10 @@ async function run(){
       await click('[data-menu="'+key+'"]')
       assert.equal(await page.locator('[data-set="'+key+'"]').count(),10)
       assert.match(await page.locator('[data-set="'+key+'"][data-i="9"]').innerText(),/Не выделять цветом/)
-      if(key==='shared')await shot('colors')
+      if(key==='shared'){
+        await page.locator('[data-set="shared"][data-i="9"]').evaluate(el=>el.scrollIntoView({block:'center'}))
+        await shot('colors')
+      }
       await click('[data-set="'+key+'"][data-i="9"]')
     }
     await click('[data-menu=style]')
@@ -145,6 +158,7 @@ async function run(){
     const longTitle=await page.evaluate(()=>{
       const sample=document.createElement('div')
       sample.innerHTML=card({time:'15:30',end:'17:00',number:5,subject:'Иностранный язык в профессиональной деятельности',teacher:'Гай М.Д.',room:'111',building:'4'},today(),true)
+      sample.style.cssText='position:fixed;left:16px;top:125px;z-index:10;background:var(--bg)'
       document.body.append(sample)
       const title=sample.querySelector('h3')
       const result=[320,360,375,390,412,430].map(width=>{

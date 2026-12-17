@@ -403,6 +403,7 @@ function bindRoster(){
   },{passive:true})
   handle.onpointerdown=e=>{
     if(!e.isPrimary || e.button!==0)return
+    e.preventDefault()
     handle.setPointerCapture(e.pointerId)
     start={y:e.clientY,top:list.scrollTop,id:e.pointerId}
     handle.classList.add('held')
@@ -654,6 +655,7 @@ function render(dir=0,slideDay=false){
   app.className='page-'+page
   app.innerHTML=pages[page]()
   rosterObserver?.disconnect()
+  rosterObserver=measureRoster=null
   if(page==='directory'){
     measureRoster=bindRoster()
     search()

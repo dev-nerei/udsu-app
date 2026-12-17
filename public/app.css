@@ -1,8 +1,8 @@
-@font-face{font-family:Inter;src:url(./inter_regular.woff2?v=13) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(./inter_medium.woff2?v=13) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Inter;src:url(./inter_semibold.woff2?v=13) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Inter;src:url(./inter_bold.woff2?v=13) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Inter;src:url(./inter_extrabold.woff2?v=13) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Inter;src:url(./inter_regular.woff2?v=14) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(./inter_medium.woff2?v=14) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(./inter_semibold.woff2?v=14) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(./inter_bold.woff2?v=14) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(./inter_extrabold.woff2?v=14) format("woff2");font-weight:800;font-display:swap}
 :root {
   color-scheme:light; --bg:#e4f1ed;--glass:#ffffffd8;--sheet:#f4faf8;--edge:#ffffffe6;--ink:#082522;--muted:#45605b;
   --sep:#08322d21;--accent:#007a75;--grad:linear-gradient(155deg,#1bb8ac,#00726c);--sel:#0c3b36;--contrast:white;--fill:#08504814;
@@ -146,6 +146,8 @@ header p{font-size:13px;font-weight:500;margin-top:3px}
 article{border-radius:26px!important;overflow:hidden}
 article.s3{padding:15px 16px}
 .info h3{-webkit-hyphens:none;hyphens:none;word-break:normal;overflow-wrap:break-word}
+.subject-subtitle{display:block;margin-top:3px;font-size:14px;letter-spacing:0;font-weight:500;line-height:1.28}
+.classic.long .subject-subtitle{font-size:min(14px,9cqi)}
 .classic{display:flex;gap:14px;align-items:flex-start}
 .times{position:relative;flex:none;width:58px;font-size:18px;font-weight:700;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
 .times:after{content:"";position:absolute;top:2px;bottom:2px;right:-8px;width:1px;background:var(--sep)}

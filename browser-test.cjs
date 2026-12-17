@@ -194,36 +194,26 @@ async function run(){
           if(Math.abs(place.top-times.top)>1 || place.left<heading.getBoundingClientRect().right-1)return false
           if((css.hyphens||css.webkitHyphens)!=='none' || heading.scrollWidth>heading.clientWidth+1)return false
           if(heading!==title && innerWidth===375 && Math.abs(heading.getBoundingClientRect().height-2*line)>2)return false
-          return [...heading.textContent.matchAll(/\S+/g)].every(match=>{
-            const range=document.createRange()
-            range.setStart(heading.firstChild,match.index)
-            range.setEnd(heading.firstChild,match.index+match[0].length)
-            return range.getBoundingClientRect().height<line*1.5
+          const sub=heading.querySelector('.subject-subtitle')
+          if(heading===title){
+            if(heading.textContent!=='Иностранный язык в профессиональной деятельности' || sub?.textContent!=='в профессиональной деятельности')return false
+            const style=getComputedStyle(sub)
+            if(style.display!=='block' || parseFloat(style.fontSize)>=parseFloat(css.fontSize) || Number(style.fontWeight)>=Number(css.fontWeight))return false
+          }else if(sub)return false
+          return [heading,sub].filter(Boolean).every(part=>{
+            const node=part.firstChild
+            const height=parseFloat(getComputedStyle(part).lineHeight)
+            return [...node.textContent.matchAll(/\S+/g)].every(match=>{
+              const range=document.createRange()
+              range.setStart(node,match.index)
+              range.setEnd(node,match.index+match[0].length)
+              return range.getBoundingClientRect().height<height*1.5
+            })
           })
         })
       }))
     }
     await page.locator('#sample').screenshot({path:'screens/'+(chrome?'android-':'')+'long.png'})
-    await page.locator('#sample').evaluate(el=>{
-      const original=el.querySelector('article')
-      el.replaceChildren()
-      el.style.cssText='position:fixed;inset:0;z-index:10;background:linear-gradient(155deg,#093e39,#031310 60%,#0c2537);padding:4px 16px'
-      const names=['Полное название','С подзаголовком','Короткое с раскрытием']
-      for(const [i,name] of names.entries()){
-        const label=document.createElement('div')
-        label.style.cssText='margin:16px 4px 8px;font-size:14px;font-weight:600;color:var(--accent)'
-        label.textContent=(i+1)+'  ·  '+name
-        const item=original.cloneNode(true)
-        const heading=item.querySelector('h3')
-        if(i===0)heading.style.cssText='font-size:clamp(14px,9cqi,17px);text-wrap:balance'
-        if(i===1)heading.innerHTML='Иностранный язык<span style="display:block;margin-top:3px;font-size:14px;letter-spacing:0;font-weight:500;line-height:1.28">в профессиональной деятельности</span>'
-        if(i===2)heading.innerHTML='Иностранный язык <span style="color:var(--accent)">'+ic('CHEVRON_RIGHT',15)+'</span>'
-        el.append(label,item)
-      }
-      el.style.height=el.lastElementChild.getBoundingClientRect().bottom+18+'px'
-      el.style.bottom='auto'
-    })
-    await page.locator('#sample').screenshot({path:'screens/'+(chrome?'android-':'')+'titles.png'})
     await page.locator('#sample').evaluate(el=>el.remove())
     assert(longTitle.every(Boolean),JSON.stringify(longTitle))
     await click('[data-a=roles]')

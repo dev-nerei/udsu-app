@@ -490,8 +490,10 @@ function card(x,day,preview=false,soon=true){
     return '<small>'+text(i<x.confirmed?label:t('shared_match',label))+'</small>'
   }).join('')}</div>`:''
   const subjectName=(en()?x.subjectEn:null)||x.subject||t('no_subject')
+  const parts=subjectName.match(/^(.+?)\s+(в профессиональной деятельности|for professional use|(?:in|for) professional activity)$/i)
+  const heading=parts?`${text(parts[1])} <span class="subject-subtitle">${text(parts[2])}</span>`:text(subjectName)
   const details=`<div class="info">${classic?pill(timing):''}${pill(status)}${pill(half)}
-  <h3>${text(subjectName)}</h3>
+  <h3>${heading}</h3>
   ${x.sourceDate?'<p>'+text(t('session_source_date',x.sourceDate))+'</p>':''}
   ${audience?`<button class="audience" data-a="audience">${text(audience)}</button>`:''}
   ${Object.entries(who).map(([name,full])=>`<button class="teacher" data-full="${text(full)}" ${preview?'disabled':''}>${text(name)}</button>`).join('')}

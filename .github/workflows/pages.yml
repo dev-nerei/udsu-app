@@ -1,0 +1,128 @@
+name: UdSU Web
+on:
+  workflow_dispatch:
+    inputs:
+      check_scopes:
+        type: string
+        required: false
+        default: ''
+      check_only:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: ${{ inputs.check_only && 'udgu-mobile-tests' || 'udgu-pages' }}
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      retry: ${{ steps.generate.outputs.retry }}
+    steps: &generate_steps
+      - uses: actions/checkout@v4
+        with:
+          ref: web
+          persist-credentials: false
+      - name: Load published browser test data
+        if: inputs.check_only
+        run: |
+          MOBILE_TEST=1 node browser-fixtures.mjs
+          node worker/test.mjs
+      - uses: actions/setup-java@v4
+        if: ${{ !inputs.check_only }}
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - uses: actions/cache/restore@v4
+        if: ${{ !inputs.check_only }}
+        with:
+          path: .cache/files
+          key: source-v1-${{ github.run_id }}
+          restore-keys: source-v1-
+      - id: restored
+        if: ${{ !inputs.check_only }}
+        run: echo "digest=${{ hashFiles('.cache/files/**') }}" >> "$GITHUB_OUTPUT"
+      - id: generate
+        if: ${{ !inputs.check_only }}
+        name: Generate timetable
+        shell: bash
+        run: |
+          CHECK_SCOPES=$(jq -r '.inputs.check_scopes // ""' "$GITHUB_EVENT_PATH")
+          export CHECK_SCOPES
+          sh gradlew --build-cache installDist
+          if test -n "$CHECK_SCOPES"; then
+            curl -fsS --max-time 12 --retry 1 "https://dev-nerei.github.io/udsu-app/data/checks.json?v=$GITHUB_RUN_ID" -o build/previous.json || rm -f build/previous.json
+          fi
+          if ! DEFER_OCR=1 sh build/install/udsu-web/bin/udsu-web 2>&1 | tee build/source.log; then
+            if [[ "$GITHUB_JOB" == generate ]] && grep -Eq 'Timeout: f-mkpo.udsu.ru|Source failed: (Timeout|NoInternet|SiteDown)' build/source.log; then
+              echo "retry=true" >> "$GITHUB_OUTPUT"
+              echo "::warning::College site unavailable. Retrying once on a fresh runner."
+              exit 0
+            fi
+            exit 1
+          fi
+          if test -f build/needs-ocr; then
+            sudo apt-get -o Acquire::Retries=3 update -qq
+            sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-rus
+            OMP_THREAD_LIMIT=1 sh build/install/udsu-web/bin/udsu-web
+          fi
+          node verify.js
+      - uses: actions/cache/save@v4
+        if: ${{ steps.generate.outputs.retry != 'true' && !inputs.check_only && steps.restored.outputs.digest != hashFiles('.cache/files/**') }}
+        with:
+          path: .cache/files
+          key: source-v1-${{ github.run_id }}
+      - name: Test mobile layouts in WebKit and Chrome
+        if: steps.generate.outputs.retry != 'true' && inputs.check_only
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps webkit
+          mkdir screens
+          node browser-test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.generate.outputs.retry != 'true' && inputs.check_only
+        with:
+          name: mobile
+          path: screens
+          retention-days: 1
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ steps.generate.outputs.retry != 'true' && !inputs.check_only && hashFiles('public/index.html') != '' }}
+        with:
+          path: public
+  retry:
+    needs: generate
+    if: needs.generate.outputs.retry == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps: *generate_steps
+  publish:
+    needs: [generate, retry]
+    if: >-
+      always() && !cancelled() && !inputs.check_only && needs.generate.result == 'success' &&
+      (needs.retry.result == 'success' || (needs.retry.result == 'skipped' && needs.generate.outputs.retry != 'true'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Wait for Pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 5
+          for delay in 1 2 4 8 16; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[].name' | grep -Fxq github-pages; then
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          echo "::warning::Artifact listing delayed, letting deploy-pages check again."
+      - id: deploy
+        uses: actions/deploy-pages@v4

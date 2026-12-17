@@ -49,7 +49,18 @@ async function run(){
     await page.getByText('Who are you?').waitFor()
     await click('[data-set=lang][data-i="0"]')
     await click('[data-a=teachers]')
+    await page.waitForSelector('.thumb:visible')
+    await page.waitForTimeout(300)
+    const grip=await page.locator('.thumb').boundingBox()
+    const x=grip.x+22, y=grip.y+grip.height/2
+    await page.mouse.move(x,y)
+    await page.mouse.down()
+    await page.mouse.move(x,y+240,{steps:10})
+    await page.waitForFunction(()=>document.querySelector('.results').scrollTop>500 && document.querySelector('.thumb.held b')?.textContent)
+    await shot('roster')
+    await page.mouse.up()
     await page.fill('#search','Иванов Александр')
+    await page.waitForSelector('.thumb[hidden]',{state:'attached'})
     await page.waitForSelector('[data-person]')
     await click('.back')
     await click('[data-a=student]')
@@ -131,6 +142,26 @@ async function run(){
         assert.deepEqual(icons,[true,true])
       }
     }
+    const longTitle=await page.evaluate(()=>{
+      const sample=document.createElement('div')
+      sample.innerHTML=card({time:'15:30',end:'17:00',number:5,subject:'Иностранный язык в профессиональной деятельности',teacher:'Гай М.Д.',room:'111',building:'4'},today(),true)
+      document.body.append(sample)
+      const title=sample.querySelector('h3')
+      const result=[320,360,375,390,412,430].map(width=>{
+        sample.style.width=(width-32)+'px'
+        const range=document.createRange()
+        const start=title.textContent.indexOf('профессиональной')
+        range.setStart(title.firstChild,start)
+        range.setEnd(title.firstChild,start+'профессиональной'.length)
+        return range.getBoundingClientRect().height<parseFloat(getComputedStyle(title).lineHeight)*1.5 && title.scrollWidth<=title.clientWidth+1
+      })
+      sample.style.width='min(358px,100% - 32px)'
+      sample.id='sample'
+      return result
+    })
+    await page.locator('#sample').screenshot({path:'screens/'+(chrome?'android-':'')+'long.png'})
+    await page.locator('#sample').evaluate(el=>el.remove())
+    assert(longTitle.every(Boolean),JSON.stringify(longTitle))
     await click('[data-a=roles]')
     await click('[data-a=teachers]')
     await page.fill('#search','Иванов Александр')

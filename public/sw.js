@@ -1,4 +1,4 @@
-const release=9
+const release=10
 const version='udsu-shell-'+release
 const root=new URL('./',self.location)
 const files=["./resources.js","./logo_white.png","./logo_teal.png",...["regular","medium","semibold","bold","extrabold"].map(n=>"./inter_"+n+".woff2"),'./','./index.html','./app.js','./app.css','./icon.png','./app.webmanifest']

@@ -285,7 +285,7 @@ function notice(){
 }
 const segment=(key,values,active)=>`<div class="segment"><i style="width:calc((100% - 8px) / ${values.length});transform:translateX(${100*active}%)"></i>${values.map((v,i)=>`<button data-set="${key}" data-i="${i}" aria-pressed="${i===active}">${v}</button>`).join('')}</div>`
 const language=()=>segment('lang',['Русский','English'],Number(en()))
-const back=title=>`<button class="back" data-a="back">${ic('CHEVRON_LEFT',17)}${title}</button>`
+const back=title=>`<div class="back-title"><button class="round back" data-a="back" aria-label="${t('back')}">${ic('CHEVRON_LEFT',20)}</button>${title}</div>`
 const facultyTitle=()=>tr('Преподаватели','Faculty')
 const subjectTitle=()=>tr('Дисциплины','Subjects')
 function roles(){
@@ -373,8 +373,53 @@ function choose(i){
   if(level===3)return sync(false,people[i][0].id)
   return pickStep(level+1,people[i],true)
 }
+let rosterObserver, rosterTop=0
+function bindRoster(){
+  const list=$('.results'), handle=$('.thumb')
+  let range=0, travel=0, start=null, frame=0
+  function update(){
+    frame=0
+    const y=Math.max(0,Math.min(list.scrollTop,range))
+    handle.style.transform='translateY('+(range?travel*y/range:0)+'px)'
+    if(start){
+      const box=list.getBoundingClientRect()
+      const row=document.elementFromPoint(box.left+40,box.top+2)?.closest('[data-person]')
+      handle.firstElementChild.textContent=row?.querySelector('b')?.textContent[0]||''
+    }
+  }
+  function measure(){
+    const h=list.clientHeight
+    range=Math.max(0,list.scrollHeight-h)
+    const size=Math.max(44,Math.min(92,h*.14))
+    travel=h-size
+    handle.hidden=!range || travel<=0
+    handle.style.height=size+'px'
+    update()
+  }
+  rosterObserver=new ResizeObserver(measure)
+  rosterObserver.observe(list)
+  list.addEventListener('scroll',()=>{
+    if(!frame)frame=requestAnimationFrame(update)
+  },{passive:true})
+  handle.onpointerdown=e=>{
+    if(!e.isPrimary || e.button!==0)return
+    handle.setPointerCapture(e.pointerId)
+    start={y:e.clientY,top:list.scrollTop,id:e.pointerId}
+    handle.classList.add('held')
+    update()
+  }
+  handle.onpointermove=e=>{
+    if(start?.id===e.pointerId && travel>0)list.scrollTop=start.top+(e.clientY-start.y)*range/travel
+  }
+  handle.onlostpointercapture=()=>{
+    start=null
+    handle.classList.remove('held')
+  }
+  return measure
+}
+let measureRoster
 function directory(){
-  return `<div class="directory">${back(facultyTitle())}<label class="glass search">${ic('SEARCH')}<input type="search" id="search" maxlength="96" placeholder="${tr('Фамилия, имя, отчество','Search by name')}" value="${text(query)}"></label><div class="glass results"></div></div>`
+  return `<div class="directory">${back(facultyTitle())}<label class="glass search">${ic('SEARCH')}<input type="search" id="search" maxlength="96" placeholder="${tr('Фамилия, имя, отчество','Search by name')}" value="${text(query)}"></label><div class="roster"><div class="glass results"></div><div class="thumb" aria-hidden="true" hidden><b></b></div></div></div>`
 }
 function search(){
   const norm=s=>s.toLowerCase().replaceAll('ё','е').replaceAll('.',' ').trim()
@@ -383,12 +428,14 @@ function search(){
     const compact=parts[0]+parts.slice(1).map(s=>s[0]).join('')
     return q.split(/\s+/).every(w=>parts.some(p=>p.includes(w))) || compact.startsWith(q.replaceAll(' ','')) || parts.join('').includes(q.replaceAll(' ',''))
   })
-  let found=matches(norm(query))
+  let found=query?matches(norm(query)):catalog().teachers
   if(!found.length)found=matches(norm(query).replace(/[a-z]/g,k=>'йцукенгшщзхъфывапролджэячсмитьбю'["qwertyuiop[]asdfghjkl;'zxcvbnm,.".indexOf(k)]))
   $('.results').innerHTML=found.map((g,i)=>{
     const [first,...rest]=g.name.split(' ')
     return `<button data-person="${g.id}"><em>${!query && found[i-1]?.name[0]!==first[0]?text(first[0]):''}</em><span><b>${text(first)}</b><small>${text(rest.join(' '))}</small></span>${ic('CHEVRON_RIGHT',14)}</button>`
   }).join('') || `<p>${tr('Совпадений нет','No matches')}</p>`
+  $('.results').scrollTop=rosterTop
+  measureRoster()
 }
 function details(){
   const info=resources.faculty[person.name]||{}
@@ -433,8 +480,9 @@ function card(x,day,preview=false,soon=true){
     const label=translate(g.spec)+' · '+g.code+(!g.subgroup || g.code.endsWith('-'+g.subgroup)?'':' ('+g.subgroup+')')
     return '<small>'+text(i<x.confirmed?label:t('shared_match',label))+'</small>'
   }).join('')}</div>`:''
+  const subjectName=(en()?x.subjectEn:null)||x.subject||t('no_subject')
   const details=`<div class="info">${classic?pill(timing):''}${pill(status)}${pill(half)}
-  <h3>${text((en()?x.subjectEn:null)||x.subject||t('no_subject'))}</h3>
+  <h3>${text(subjectName)}</h3>
   ${x.sourceDate?'<p>'+text(t('session_source_date',x.sourceDate))+'</p>':''}
   ${audience?`<button class="audience" data-a="audience">${text(audience)}</button>`:''}
   ${Object.entries(who).map(([name,full])=>`<button class="teacher" data-full="${text(full)}" ${preview?'disabled':''}>${text(name)}</button>`).join('')}
@@ -453,7 +501,7 @@ function card(x,day,preview=false,soon=true){
   const neutralDoubt=doubt && !highlightDoubt?'plain-doubt':''
   const color=/^#?[\da-f]{6}$/i.test(x.color)?'#'+x.color.replace('#',''):'var(--accent)'
   return `<article class="glass s${state.style} ${cancelled?'cancel':''} ${past||dim?'dim':''} ${mark} ${neutralDoubt} ${ongoing?'now':''}" style="--tone:#${colors[tone]};--tint:#${colors[tone]}29;--inktone:${[0,4,6,7].includes(tone)?'#162113':'white'};--mark:${color}">
-  ${classic?(exam?'<b class="type">'+title+'</b>':'')+`<div class="classic">${times}${details}${place}</div>`:state.style===1?band+center:center+band}</article>`
+  ${classic?(exam?'<b class="type">'+title+'</b>':'')+`<div class="classic${/\S{13}/.test(subjectName)?' long':''}">${times}${details}${place}</div>`:state.style===1?band+center:center+band}</article>`
 }
 function dayCards(day){
   const data=state.data, exams=tab===1
@@ -464,8 +512,8 @@ function dayCards(day){
   const totals=list.length?`<div><b>${actual.length?t(exams?'session_events':'pairs',actual.length):t('cancelled')}</b>
     ${!exams&&actual.length?'<small>'+text(actual[0].time)+' – '+text(actual.at(-1).end)+'</small>':''}</div>`:''
   const soon=actual.find(x=>x.time && min(x.time)>min(clock().slice(11,16)))
-  let prev=null, index=0
-  const animate=body=>`<div class="entry" style="--delay:${Math.min(index++,10)*45}ms">${body}</div>`
+  let prev=null
+  const animate=body=>`<div class="entry">${body}</div>`
   const cards=list.map(x=>{
     let gap=''
     if(!exams && prev?.end){
@@ -542,7 +590,7 @@ function settings(){
   const option=(key,icon,title,value,body,shade='teal')=>row(icon,title,'',`data-menu="${key}"`,shade,`<em>${value}</em>${ic('UP_DOWN',14)}`)+(key===menu?`<div class="expanded">${body}</div>`:'')
   const colorChoice=key=>{
     const i=state[key]
-    const dot=n=>colors[n]?`<i class="dot" style="background:#${colors[n]}"></i>`:'<i class="dot off" aria-hidden="true"></i>'
+    const dot=n=>colors[n]?`<i class="dot" style="background:#${colors[n]}"></i>`:'<svg class="icon off" width="17" height="17" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M4 16a2 2 0 0 1 0-3L14 3a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L11 20H8zM8 9l8 6.5M10 20h11"/></svg>'
     const name=n=>t('color_'+colorNames[n])
     const opts=menu!==key?'':colors.map((c,n)=>`<button data-set="${key}" data-i="${n}" aria-pressed="${i===n}">${dot(n)}${name(n)}${i===n?ic('CHECK',15):''}</button>`).join('')
     return option(key,key==='doubt'?'DASHED':'PEOPLE',t(key==='doubt'?'dq_color':'shared_color'),dot(i)+(colors[i]?name(i):t("color_none_short")),opts,key==='doubt'?'orange':'teal')
@@ -586,8 +634,11 @@ function history(){
   save()
 }
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
-function animateCards(dir,slideDay){
-  document.querySelectorAll('.entry').forEach((el,i)=>el.animate([{opacity:0,transform:`translate(${slideDay?dir*34:0}px,${slideDay?0:14}px)`},{opacity:1,transform:'none'}],{duration:580,delay:Math.min(i,10)*45,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'}))
+function animateCards(dir){
+  const day=$('#day')
+  if(!day)return
+  day.getAnimations().forEach(a=>a.cancel())
+  day.animate([{opacity:.55,transform:`translateX(${dir*24}px)`},{opacity:1,transform:'none'}],{duration:230,easing:'cubic-bezier(.22,.61,.36,1)'})
 }
 function render(dir=0,slideDay=false){
   const pos=$('.days i')?.style.transform
@@ -602,11 +653,23 @@ function render(dir=0,slideDay=false){
   const pages={roles,welcome,directory,details,main:tab===2?settings:tab===3?subjects:calendar}
   app.className='page-'+page
   app.innerHTML=pages[page]()
-  if(page==='directory')search()
+  rosterObserver?.disconnect()
+  if(page==='directory'){
+    measureRoster=bindRoster()
+    search()
+  }
   const tabs=isTeacher()?[0,3,1,2]:[0,1,2]
-  $('nav').style.setProperty('--count',tabs.length)
-  $('nav').setAttribute('aria-label',t('tabs_aria'))
-  $('nav').innerHTML=page==='main'?`<i style="transform:translateX(${100*tabs.indexOf(tab)}%)"></i>`+tabs.map(i=>`<button data-tab="${i}" aria-pressed="${i===tab}">${ic(['HOME','SESSION','GEAR','BOOK'][i],24)}${[t('home'),t('session_tab'),t('settings'),subjectTitle()][i]}</button>`).join(''):''
+  const nav=$('nav')
+  const layout=page==='main'?state.lang+tabs.length:''
+  if(nav.dataset.layout!==layout){
+    nav.dataset.layout=layout
+    nav.style.setProperty('--count',tabs.length)
+    nav.setAttribute('aria-label',t('tabs_aria'))
+    nav.innerHTML=page==='main'?`<i style="transform:translateX(${100*tabs.indexOf(tab)}%)"></i>`+tabs.map(i=>`<button data-tab="${i}" aria-pressed="${i===tab}">${ic(['HOME','SESSION','GEAR','BOOK'][i],24)}${[t('home'),t('session_tab'),t('settings'),subjectTitle()][i]}</button>`).join(''):''
+  }else if(layout){
+    nav.firstElementChild.style.transform='translateX('+100*tabs.indexOf(tab)+'%)'
+    for(const button of nav.querySelectorAll('button'))button.setAttribute('aria-pressed',+button.dataset.tab===tab)
+  }
   if(running)loading(true)
   if(reduced())return
   for(const [el,from] of [[$('.days i'),pos],[$('nav i'),previous]]) {
@@ -616,8 +679,8 @@ function render(dir=0,slideDay=false){
     const from=oldSegment[i]
     if(from && from!==el.style.transform)el.animate([{transform:from},{transform:el.style.transform}],{duration:270,easing:'cubic-bezier(.3,.45,.2,1)'})
   })
-  if(slideDay || dir && $('#day'))animateCards(dir,slideDay)
-  if(dir && !slideDay)app.animate([{opacity:0,transform:`translateX(${dir*10}%)`},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.3,.45,.2,1)'})
+  if(slideDay)animateCards(dir)
+  if(dir && !slideDay)app.animate([{opacity:.55,transform:`translateX(${dir*18}px)`},{opacity:1,transform:'none'}],{duration:230,easing:'cubic-bezier(.3,.45,.2,1)'})
 }
 function go(next,dir=1){
   page=next;menu='';subject=''
@@ -648,7 +711,7 @@ function selectDay(d){
   target.innerHTML=dayCards(d)
   if(!reduced()){
     pill.animate([{transform:from},{transform:pill.style.transform}],{duration:420,easing:'cubic-bezier(.2,.8,.24,1.08)'})
-    animateCards(dir,true)
+    animateCards(dir)
   }
 }
 function move(dir,week=false){
@@ -685,11 +748,13 @@ document.addEventListener('click',async e=>{
     return go('welcome')
   }
   if(a==='teachers'){
+    rosterTop=0
     query=''
     go('directory')
     return checkDirectory()
   }
   if(pid){
+    rosterTop=$('.results').scrollTop
     person=catalog().teachers.find(g=>g.id===pid)
     return person ? go('details') : search()
   }
@@ -712,11 +777,12 @@ document.addEventListener('click',async e=>{
   if(a==='history'){historyTab=0;return history()}
   if(a==='refresh')return sync(true)
 })
-document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;search()}})
+document.addEventListener('input',e=>{if(e.target.id==='search'){rosterTop=0;query=e.target.value;search()}})
 modal.addEventListener('click',e=>{if(e.target===modal && e.clientY<modal.getBoundingClientRect().top)modal.close()})
 let drag
 app.addEventListener('touchstart',e=>{
-  if(!$('#day')||e.touches.length!==1)return
+  if(e.touches.length!==1){drag=null;return}
+  if(!$('#day'))return
   const p=e.touches[0]
   drag={x:p.clientX,y:p.clientY,t:e.timeStamp,dx:0}
 },{passive:true})
@@ -727,22 +793,19 @@ app.addEventListener('touchmove',e=>{
   if(!drag.dx && Math.abs(dy)>Math.abs(dx)){drag=null;return}
   if(Math.abs(dx)>7) {
     drag.dx=dx
-    if(e.cancelable)e.preventDefault()
     if(!reduced())$('#day').style.transform=`translateX(${dx*.55}px)`
   }
-},{passive:false})
+},{passive:true})
 function finish(e){
   if(!drag)return
   const {dx,t}=drag
   drag=null
   const el=$('#day')
   if(!el)return
+  el.style.transform=''
   if(e.type==='touchend' && (Math.abs(dx)>100 || Math.abs(dx)>36 && Math.abs(dx)*1000/(e.timeStamp-t)>650))move(dx<0?1:-1)
-  if(el.isConnected && dx){
-    el.style.transition='transform .32s cubic-bezier(.2,.8,.2,1)'
-    el.style.transform=''
-    setTimeout(()=>el.style.transition='',330)
-  }
+  if(el.isConnected && dx && !reduced() && !el.getAnimations().length)
+    el.animate([{transform:`translateX(${dx*.55}px)`},{transform:'none'}],{duration:180,easing:'ease-out'})
 }
 app.addEventListener('touchend',finish)
 app.addEventListener('touchcancel',finish)

@@ -51,7 +51,14 @@ async function run(){
     await click('[data-a=teachers]')
     await page.waitForSelector('.thumb:visible')
     await page.waitForTimeout(300)
-    const grip=await page.locator('.thumb').boundingBox()
+    const thumb=page.locator('.thumb')
+    const list=page.locator('.results')
+    assert.equal(await thumb.evaluate(el=>getComputedStyle(el).opacity),'0')
+    const box=await list.boundingBox()
+    await list.evaluate(el=>el.scrollTop=1)
+    await page.waitForSelector('.thumb.active')
+    const grip=await thumb.boundingBox()
+    assert(grip.y>=box.y+15)
     const x=grip.x+22, y=grip.y+grip.height/2
     await page.mouse.move(x,y)
     await page.mouse.down()
@@ -60,7 +67,13 @@ async function run(){
     await shot('roster')
     await page.mouse.up()
     assert.equal(await page.evaluate(()=>getSelection().toString()),'')
-    const scrollPosition=await page.locator('.results').evaluate(el=>el.scrollTop)
+    await list.evaluate(el=>el.scrollTop=el.scrollHeight)
+    await page.waitForTimeout(200)
+    const bottom=await thumb.boundingBox()
+    assert(Math.abs(box.y+box.height-bottom.y-bottom.height-16)<2)
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.thumb')).opacity==='0')
+    assert.equal(await thumb.evaluate(el=>getComputedStyle(el).pointerEvents),'none')
+    const scrollPosition=await list.evaluate(el=>el.scrollTop)
     await page.locator('.results').evaluate(el=>{
       const r=el.getBoundingClientRect()
       document.elementFromPoint(r.left+70,r.top+80).closest('button').click()
@@ -158,16 +171,28 @@ async function run(){
     const longTitle=await page.evaluate(()=>{
       const sample=document.createElement('div')
       sample.innerHTML=card({time:'15:30',end:'17:00',number:5,subject:'Иностранный язык в профессиональной деятельности',teacher:'Гай М.Д.',room:'111',building:'4'},today(),true)
+      sample.innerHTML+=card({time:'17:10',end:'18:40',number:6,subject:'Психология общения',teacher:'Чухланцева К.Л.',room:'111',building:'4'},today(),true)
       sample.style.cssText='position:fixed;left:16px;top:125px;z-index:10;background:var(--bg)'
       document.body.append(sample)
       const title=sample.querySelector('h3')
       const result=[320,360,375,390,412,430].map(width=>{
         sample.style.width=(width-32)+'px'
-        const range=document.createRange()
-        const start=title.textContent.indexOf('профессиональной')
-        range.setStart(title.firstChild,start)
-        range.setEnd(title.firstChild,start+'профессиональной'.length)
-        return range.getBoundingClientRect().height<parseFloat(getComputedStyle(title).lineHeight)*1.5 && title.scrollWidth<=title.clientWidth+1
+        return [...sample.querySelectorAll('article')].every(article=>{
+          const heading=article.querySelector('h3')
+          const css=getComputedStyle(heading)
+          const line=parseFloat(css.lineHeight)
+          const place=article.querySelector('.place').getBoundingClientRect()
+          const times=article.querySelector('.times').getBoundingClientRect()
+          if(Math.abs(place.top-times.top)>1 || place.left<heading.getBoundingClientRect().right-1)return false
+          if((css.hyphens||css.webkitHyphens)!=='none' || heading.scrollWidth>heading.clientWidth+1)return false
+          if(heading!==title && Math.abs(heading.getBoundingClientRect().height-2*line)>2)return false
+          return [...heading.textContent.matchAll(/\S+/g)].every(match=>{
+            const range=document.createRange()
+            range.setStart(heading.firstChild,match.index)
+            range.setEnd(heading.firstChild,match.index+match[0].length)
+            return range.getBoundingClientRect().height<line*1.5
+          })
+        })
       })
       sample.style.width='min(358px,100% - 32px)'
       sample.id='sample'

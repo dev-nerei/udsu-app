@@ -376,7 +376,12 @@ function choose(i){
 let rosterObserver, rosterTop=0
 function bindRoster(){
   const list=$('.results'), handle=$('.thumb')
-  let range=0, travel=0, start=null, frame=0
+  let range=0, travel=0, start=null, frame=0, fade
+  function reveal(){
+    clearTimeout(fade)
+    handle.classList.add('active')
+    if(!start)fade=setTimeout(()=>handle.classList.remove('active'),850)
+  }
   function update(){
     frame=0
     const y=Math.max(0,Math.min(list.scrollTop,range))
@@ -391,7 +396,7 @@ function bindRoster(){
     const h=list.clientHeight
     range=Math.max(0,list.scrollHeight-h)
     const size=Math.max(44,Math.min(92,h*.14))
-    travel=h-size
+    travel=h-size-2*parseFloat(getComputedStyle(handle).top)
     handle.hidden=!range || travel<=0
     handle.style.height=size+'px'
     update()
@@ -399,6 +404,7 @@ function bindRoster(){
   rosterObserver=new ResizeObserver(measure)
   rosterObserver.observe(list)
   list.addEventListener('scroll',()=>{
+    reveal()
     if(!frame)frame=requestAnimationFrame(update)
   },{passive:true})
   handle.onpointerdown=e=>{
@@ -406,6 +412,7 @@ function bindRoster(){
     e.preventDefault()
     handle.setPointerCapture(e.pointerId)
     start={y:e.clientY,top:list.scrollTop,id:e.pointerId}
+    reveal()
     handle.classList.add('held')
     update()
   }
@@ -415,6 +422,7 @@ function bindRoster(){
   handle.onlostpointercapture=()=>{
     start=null
     handle.classList.remove('held')
+    reveal()
   }
   return measure
 }

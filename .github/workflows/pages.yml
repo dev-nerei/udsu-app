@@ -60,7 +60,7 @@ jobs:
             curl -fsS --max-time 12 --retry 1 "https://dev-nerei.github.io/udsu-app/data/checks.json?v=$GITHUB_RUN_ID" -o build/previous.json || rm -f build/previous.json
           fi
           if ! DEFER_OCR=1 sh build/install/udsu-web/bin/udsu-web 2>&1 | tee build/source.log; then
-            if [[ "$GITHUB_JOB" == generate ]] && grep -Eq 'Timeout: f-mkpo.udsu.ru|Source failed: (Timeout|NoInternet|SiteDown)' build/source.log; then
+            if [[ "$GITHUB_JOB" == generate ]] && grep -Eq 'Timeout: f-mkpo.udsu.ru|ScheduleException: NoLinks|Source failed: (Timeout|NoInternet|SiteDown)' build/source.log; then
               echo "retry=true" >> "$GITHUB_OUTPUT"
               echo "::warning::College site unavailable. Retrying once on a fresh runner."
               exit 0

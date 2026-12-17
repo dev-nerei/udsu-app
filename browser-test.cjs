@@ -102,8 +102,11 @@ async function run(){
     assert.match(await page.locator('header').innerText(),/09.02.06/)
     for (const width of [320,390]) {
       await page.setViewportSize({width,height:800})
+      const backdrop=await page.locator('#canvas').boundingBox()
       for (const tab of [0,1,2]) {
         await click('[data-tab="'+tab+'"]')
+        assert.deepEqual(await page.locator('#canvas').boundingBox(),backdrop)
+        assert(await page.evaluate(()=>['#canvas','.vine','#app'].every(s=>!document.querySelector(s).getAnimations().length)))
         await shot(width+'-'+tab)
         if(tab===2){
           assert(await page.locator('.update>span').evaluate(el=>{
@@ -201,6 +204,26 @@ async function run(){
       }))
     }
     await page.locator('#sample').screenshot({path:'screens/'+(chrome?'android-':'')+'long.png'})
+    await page.locator('#sample').evaluate(el=>{
+      const original=el.querySelector('article')
+      el.replaceChildren()
+      el.style.cssText='position:fixed;inset:0;z-index:10;background:linear-gradient(155deg,#093e39,#031310 60%,#0c2537);padding:4px 16px'
+      const names=['Полное название','С подзаголовком','Короткое с раскрытием']
+      for(const [i,name] of names.entries()){
+        const label=document.createElement('div')
+        label.style.cssText='margin:16px 4px 8px;font-size:14px;font-weight:600;color:var(--accent)'
+        label.textContent=(i+1)+'  ·  '+name
+        const item=original.cloneNode(true)
+        const heading=item.querySelector('h3')
+        if(i===0)heading.style.cssText='font-size:clamp(14px,9cqi,17px);text-wrap:balance'
+        if(i===1)heading.innerHTML='Иностранный язык<span style="display:block;margin-top:3px;font-size:14px;letter-spacing:0;font-weight:500;line-height:1.28">в профессиональной деятельности</span>'
+        if(i===2)heading.innerHTML='Иностранный язык <span style="color:var(--accent)">'+ic('CHEVRON_RIGHT',15)+'</span>'
+        el.append(label,item)
+      }
+      el.style.height=el.lastElementChild.getBoundingClientRect().bottom+18+'px'
+      el.style.bottom='auto'
+    })
+    await page.locator('#sample').screenshot({path:'screens/'+(chrome?'android-':'')+'titles.png'})
     await page.locator('#sample').evaluate(el=>el.remove())
     assert(longTitle.every(Boolean),JSON.stringify(longTitle))
     await click('[data-a=roles]')

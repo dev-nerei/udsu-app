@@ -657,10 +657,11 @@ function render(dir=0,slideDay=false){
   document.documentElement.style.setProperty("--share",colors[state.shared]?"#"+colors[state.shared]:"var(--fill)")
   document.documentElement.style.setProperty("--shareInk",!colors[state.shared]?"var(--ink)":[0,4,6,7].includes(state.shared)?"#162113":"white")
   document.documentElement.classList.toggle('dark',dark)
-  document.documentElement.lang=state.lang
-  $('meta[name="theme-color"]').content=dark?'#03100e':'#e4f1ed'
+  if(document.documentElement.lang!==state.lang)document.documentElement.lang=state.lang
+  const theme=$('meta[name="theme-color"]'), tint=dark?'#03100e':'#e4f1ed'
+  if(theme.content!==tint)theme.content=tint
   const pages={roles,welcome,directory,details,main:tab===2?settings:tab===3?subjects:calendar}
-  app.className='page-'+page
+  if(app.className!=='page-'+page)app.className='page-'+page
   app.innerHTML=pages[page]()
   rosterObserver?.disconnect()
   rosterObserver=measureRoster=null
@@ -690,11 +691,10 @@ function render(dir=0,slideDay=false){
     if(from && from!==el.style.transform)el.animate([{transform:from},{transform:el.style.transform}],{duration:270,easing:'cubic-bezier(.3,.45,.2,1)'})
   })
   if(slideDay)animateCards(dir)
-  if(dir && !slideDay)app.animate([{opacity:.55,transform:`translateX(${dir*18}px)`},{opacity:1,transform:'none'}],{duration:230,easing:'cubic-bezier(.3,.45,.2,1)'})
 }
 function go(next,dir=1){
   page=next;menu='';subject=''
-  window.scrollTo(0,0)
+  if(window.scrollY)window.scrollTo(0,0)
   render(dir)
 }
 function backPage(){

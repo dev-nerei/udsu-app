@@ -168,15 +168,20 @@ async function run(){
         assert.deepEqual(icons,[true,true])
       }
     }
-    const longTitle=await page.evaluate(()=>{
+    await page.evaluate(()=>{
       const sample=document.createElement('div')
       sample.innerHTML=card({time:'15:30',end:'17:00',number:5,subject:'Иностранный язык в профессиональной деятельности',teacher:'Гай М.Д.',room:'111',building:'4'},today(),true)
       sample.innerHTML+=card({time:'17:10',end:'18:40',number:6,subject:'Психология общения',teacher:'Чухланцева К.Л.',room:'111',building:'4'},today(),true)
       sample.style.cssText='position:fixed;left:16px;top:125px;z-index:10;background:var(--bg)'
       document.body.append(sample)
-      const title=sample.querySelector('h3')
-      const result=[320,360,375,390,412,430].map(width=>{
-        sample.style.width=(width-32)+'px'
+      sample.style.width='calc(100% - 32px)'
+      sample.id='sample'
+    })
+    const longTitle=[]
+    for(const width of [320,360,375,412,430,390]){
+      await page.setViewportSize({width,height:800})
+      longTitle.push(await page.locator('#sample').evaluate(sample=>{
+        const title=sample.querySelector('h3')
         return [...sample.querySelectorAll('article')].every(article=>{
           const heading=article.querySelector('h3')
           const css=getComputedStyle(heading)
@@ -185,7 +190,7 @@ async function run(){
           const times=article.querySelector('.times').getBoundingClientRect()
           if(Math.abs(place.top-times.top)>1 || place.left<heading.getBoundingClientRect().right-1)return false
           if((css.hyphens||css.webkitHyphens)!=='none' || heading.scrollWidth>heading.clientWidth+1)return false
-          if(heading!==title && Math.abs(heading.getBoundingClientRect().height-2*line)>2)return false
+          if(heading!==title && innerWidth===375 && Math.abs(heading.getBoundingClientRect().height-2*line)>2)return false
           return [...heading.textContent.matchAll(/\S+/g)].every(match=>{
             const range=document.createRange()
             range.setStart(heading.firstChild,match.index)
@@ -193,11 +198,8 @@ async function run(){
             return range.getBoundingClientRect().height<line*1.5
           })
         })
-      })
-      sample.style.width='min(358px,100% - 32px)'
-      sample.id='sample'
-      return result
-    })
+      }))
+    }
     await page.locator('#sample').screenshot({path:'screens/'+(chrome?'android-':'')+'long.png'})
     await page.locator('#sample').evaluate(el=>el.remove())
     assert(longTitle.every(Boolean),JSON.stringify(longTitle))

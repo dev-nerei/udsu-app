@@ -1,0 +1,6 @@
+.gradle/
+.kotlin/
+build/
+.cache/
+public/data/
+node_modules/

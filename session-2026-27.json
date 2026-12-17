@@ -1,0 +1,591 @@
+{
+  "dd3cfb5050d610a69d1053cb918a65748b39f203d2de482c6293815ce5345340": {
+    "9:54.02.01:21": [
+      {"date":"2026-12-18","time":"12:00","kind":"Consultation","subject":"Математика","teacher":"Камаева Р.Г.","room":"121","building":"6","sourceText":""},
+      {"date":"2026-12-21","time":"08:10","kind":"Exam","subject":"Математика","teacher":"Камаева Р.Г.","room":"111","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":null,"kind":"Consultation","subject":"Материаловедение","teacher":"Плотникова Е.С.","room":"212а","building":"6","sourceText":""},
+      {"date":"2026-12-24","time":"10:00","kind":"Exam","subject":"Материаловедение","teacher":"Плотникова Е.С.","room":"212а","building":"6","sourceText":""}
+    ],
+    "9:54.02.01:22": [
+      {"date":"2026-12-18","time":"12:00","kind":"Consultation","subject":"Математика","teacher":"Камаева Р.Г.","room":"121","building":"6","sourceText":""},
+      {"date":"2026-12-21","time":"09:50","kind":"Exam","subject":"Математика","teacher":"Камаева Р.Г.","room":"111","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":null,"kind":"Consultation","subject":"Материаловедение","teacher":"Плотникова Е.С.","room":"212а","building":"6","sourceText":""},
+      {"date":"2026-12-24","time":"12:00","kind":"Exam","subject":"Материаловедение","teacher":"Плотникова Е.С.","room":"212а","building":"6","sourceText":""}
+    ]
+  },
+  "8ef958eb671706e6390423821e8c4f0b71d45369b582a08b64e30e56e201663d": {
+    "9:54.02.01:31": [
+      {"date":"2026-12-25","sourceDate":"25.12.2025","time":"17:10","kind":"Exam","subject":"Психология общения","teacher":"Чухланцева К.Л.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-21","time":"08:10","kind":"Consultation","subject":"Основы проектной и компьютерной графики","teacher":"Кардаполова Е.В.","room":"115а","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"08:10","kind":"Exam","subject":"Основы проектной и компьютерной графики","teacher":"Кардаполова Е.В.","room":"100","building":"4","sourceText":""},
+      {"date":"2026-12-24","time":"17:10","kind":"Consultation","subject":"Психология общения","teacher":"Чухланцева К.Л.","room":"108","building":"4","sourceText":""}
+    ]
+  },
+  "37564851b963e4754d507110c806ef177780633e165f2b5ea74ec933cb9014f5": {
+    "9:54.02.01:41": [
+      {"date":"2026-12-21","time":"11:10","kind":"QualifyingConsultation","subject":"Техническое исполнение художественно-конструкторских (дизайнерских) проектов в материале","teacher":"Рубцова Е.В.","room":"118","building":"6","sourceText":""},
+      {"date":"2026-12-23","time":"15:00","kind":"QualifyingExam","subject":"Техническое исполнение художественно-конструкторских (дизайнерских) проектов в материале","teacher":"Рубцова Е.В., Плотникова Е.С., Новиков В.Г.","room":"118","building":"6","sourceText":""}
+    ]
+  },
+  "ed37b40cd78f7f4023c8b88da114508ad1f17aa3e855d6dbb2ee0a5a70fdf17d": {
+    "9:54.02.01:42": [
+      {"date":"2026-12-23","time":"11:10","kind":"QualifyingConsultation","subject":"Техническое исполнение художественно-конструкторских (дизайнерских) проектов в материале","teacher":"Рубцова Е.В.","room":"118","building":"6","sourceText":""},
+      {"date":"2026-12-24","time":"15:00","kind":"QualifyingExam","subject":"Техническое исполнение художественно-конструкторских (дизайнерских) проектов в материале","teacher":"Рубцова Е.В., Плотникова Е.С., Новиков В.Г.","room":"118","building":"6","sourceText":""}
+    ]
+  },
+  "dcc7a9ff1aca9b31357f16c39c77efd426916c038235142023df0e6df42eaaf2": {
+    "9:40.02.02:11": [
+      {"date":"2026-12-21","time":"13:40","kind":"Consultation","subject":"Русский язык","teacher":"Зверева А.П.","room":"208","building":"3","sourceText":""},
+      {"date":"2026-12-22","time":"13:40","kind":"Exam","subject":"Русский язык","teacher":"Зверева А.П.","room":"208","building":"3","sourceText":""},
+      {"date":"2026-12-24","time":"08:10","kind":"Consultation","subject":"Информатика","teacher":"Кощеева Е.В.","room":"208","building":"3","sourceText":""},
+      {"date":"2026-12-26","time":"08:10","kind":"Exam","subject":"Информатика","teacher":"Кощеева Е.В.","room":"106","building":"3","sourceText":""}
+    ],
+    "9:40.02.02:12": [
+      {"date":"2026-12-21","time":"15:30","kind":"Consultation","subject":"Русский язык","teacher":"Зверева А.П.","room":"208","building":"3","sourceText":""},
+      {"date":"2026-12-22","time":"15:30","kind":"Exam","subject":"Русский язык","teacher":"Зверева А.П.","room":"208","building":"3","sourceText":""},
+      {"date":"2026-12-24","time":"09:50","kind":"Consultation","subject":"Информатика","teacher":"Кощеева Е.В.","room":"208","building":"3","sourceText":""},
+      {"date":"2026-12-26","time":"09:50","kind":"Exam","subject":"Информатика","teacher":"Кощеева Е.В.","room":"106","building":"3","sourceText":""}
+    ]
+  },
+  "dcdb30ee9c0fbff24fba67dc68fd3088a18b14f1b7077da5ded78ecd4df2912e": {
+    "9:40.02.02:21": [
+      {"date":"2026-12-21","time":"08:10","kind":"Consultation","subject":"Конституционное право России","teacher":"Кондаков А.С.","room":"121","building":"6","sourceText":""},
+      {"date":"2026-12-21","time":"09:50","kind":"Consultation","subject":"Правоохранительные и судебные органы","teacher":"Кондаков А.С.","room":"121","building":"6","sourceText":""},
+      {"date":"2026-12-22","time":"08:10","kind":"Exam","subject":"Конституционное право России","teacher":"Кондаков А.С.","room":"115а","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"08:10","kind":"Exam","subject":"Правоохранительные и судебные органы","teacher":"Кондаков А.С.","room":"111","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"12:00","kind":"Exam","subject":"Правоохранительные и судебные органы","teacher":"Кондаков А.С.","room":"011","building":"2","sourceText":""}
+    ],
+    "9:40.02.02:22": [
+      {"date":"2026-12-21","time":"08:10","kind":"Consultation","subject":"Конституционное право России","teacher":"Кондаков А.С.","room":"121","building":"6","sourceText":""},
+      {"date":"2026-12-21","time":"09:50","kind":"Consultation","subject":"Правоохранительные и судебные органы","teacher":"Кондаков А.С.","room":"121","building":"6","sourceText":""},
+      {"date":"2026-12-22","time":"12:00","kind":"Exam","subject":"Конституционное право России","teacher":"Кондаков А.С.","room":"115а","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"13:40","kind":"Exam","subject":"Правоохранительные и судебные органы","teacher":"Кондаков А.С.","room":"111","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"17:10","kind":"Exam","subject":"Правоохранительные и судебные органы","teacher":"Кондаков А.С.","room":"011","building":"2","sourceText":""}
+    ]
+  },
+  "280e3d4609b99e32384eaab68ebe946968f3cc84902c8f7eab96dcc4d2041b52": {
+    "9:40.02.02:31": [
+      {"date":"2026-12-21","time":"10:00","kind":"Consultation","subject":"Тактико-специальная подготовка","teacher":"Зыкин С.А.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"10:00","kind":"Exam","subject":"Тактико-специальная подготовка","teacher":"Зыкин С.А.","room":"118","building":"4","sourceText":""}
+    ],
+    "9:40.02.02:32": [
+      {"date":"2026-12-21","time":"10:00","kind":"Consultation","subject":"Тактико-специальная подготовка","teacher":"Зыкин С.А.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"12:00","kind":"Exam","subject":"Тактико-специальная подготовка","teacher":"Зыкин С.А.","room":"118","building":"4","sourceText":""}
+    ]
+  },
+  "2f5f68396d73f1ed9321ba5d3933de4d3517d77e63dc36d68b3d072bf1579ee9": {
+    "9:40.02.02:41": [
+      {"date":"2026-12-21","time":"14:00","kind":"Consultation","subject":"Уголовно-исполнительное право","teacher":"Ложкина Л.В.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-21","time":"15:00","kind":"Exam","subject":"Уголовно-исполнительное право","teacher":"Ложкина Л.В.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"13:40","kind":"Consultation","subject":"Оперативно-служебная деятельность","teacher":"Вахрушева М.Ю., Соболев С.В.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"13:40","kind":"QualifyingExam","subject":"Оперативно-служебная деятельность","teacher":"Соболев С.В., Вахрушева М.Ю., Тенсина Е.Ф.","room":"100","building":"4","sourceText":""},
+      {"date":"2026-12-24","time":"18:50","kind":"QualifyingConsultation","subject":"Организационно-управленческая деятельность","teacher":"Шампаров А.В.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-26","time":"09:50","kind":"QualifyingExam","subject":"Организационно-управленческая деятельность","teacher":"Вахрушева М.Ю., Шампаров А.В., Тенсина Е.Ф.","room":"100","building":"4","sourceText":""}
+    ],
+    "9:40.02.02:42": [
+      {"date":"2026-12-21","time":"14:00","kind":"Consultation","subject":"Уголовно-исполнительное право","teacher":"Ложкина Л.В.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-21","time":"16:00","kind":"Exam","subject":"Уголовно-исполнительное право","teacher":"Ложкина Л.В.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"13:40","kind":"Consultation","subject":"Оперативно-служебная деятельность","teacher":"Вахрушева М.Ю., Соболев С.В.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"15:30","kind":"QualifyingExam","subject":"Оперативно-служебная деятельность","teacher":"Соболев С.В., Вахрушева М.Ю., Тенсина Е.Ф.","room":"100","building":"4","sourceText":""},
+      {"date":"2026-12-24","time":"18:50","kind":"QualifyingConsultation","subject":"Организационно-управленческая деятельность","teacher":"Шампаров А.В.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-26","time":"12:00","kind":"QualifyingExam","subject":"Организационно-управленческая деятельность","teacher":"Вахрушева М.Ю., Шампаров А.В., Тенсина Е.Ф.","room":"100","building":"4","sourceText":""}
+    ]
+  },
+  "e52f53e16c3b63e7de933e3cabfa8b91315178c894e3310f570abfcff6ffec50": {
+    "9:42.02.01:21": [
+      {"date":"2026-12-14","time":"08:10","kind":"Consultation","subject":"Художественное проектирование рекламного продукта","teacher":"Кардаполова Е.В.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-15","time":"08:10","kind":"Exam","subject":"Художественное проектирование рекламного продукта","teacher":"Кардаполова Е.В.","room":"100","building":"4","sourceText":""},
+      {"date":"2026-12-16","time":"08:10","kind":"Consultation","subject":"Правовое обеспечение профессиональной деятельности","teacher":"Кондаков А.С.","room":"115а","building":"4","sourceText":""},
+      {"date":"2026-12-17","time":null,"kind":"Exam","subject":"Правовое обеспечение профессиональной деятельности","teacher":"Кондаков А.С.","room":"121","building":"6","sourceText":""},
+      {"date":"2026-12-18","time":"12:00","kind":"Consultation","subject":"Математика","teacher":"Камаева Р.Г.","room":"121","building":"6","sourceText":""},
+      {"date":"2026-12-21","time":"12:00","kind":"Exam","subject":"Математика","teacher":"Камаева Р.Г.","room":"111","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"10:00","kind":"Consultation","subject":"Поведение потребителей","teacher":"Кузьмина А.В.","room":"115","building":"4","sourceText":""},
+      {"date":"2026-12-24","time":"10:00","kind":"Exam","subject":"Поведение потребителей","teacher":"Кузьмина А.В.","room":"115","building":"4","sourceText":""}
+    ]
+  },
+  "423d14870f600c130f08302fbf0e62bfd3f6d5a3074eea8da438ad53789e3afe": {
+    "9:42.02.01:31": [
+      {"date":"2026-12-19","time":"10:00","kind":"Consultation","subject":"Создание ключевых вербальных и визуальных сообщений и основных креативных решений и творческих материалов на основных рекламных носителях","teacher":"Горячева О.А.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-21","time":"09:00","kind":"Exam","subject":"Создание ключевых вербальных и визуальных сообщений и основных креативных решений и творческих материалов на основных рекламных носителях","teacher":"Рябкова В.А., Кардаполова Е.В., Горячева О.А.","room":"100","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"09:00","kind":"Consultation","subject":"Разработка и осуществление стратегического и тактического планирования рекламных и коммуникационных кампаний, акций и мероприятий","teacher":"Рябкова В.А.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"10:00","kind":"Consultation","subject":"Организация и проведение рекламных и коммуникационных кампаний","teacher":"Рябкова В.А.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"09:00","kind":"Exam","subject":"Организация и проведение рекламных и коммуникационных кампаний","teacher":"Рябкова В.А.","room":"111","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"09:00","kind":"Exam","subject":"Разработка и осуществление стратегического и тактического планирования рекламных и коммуникационных кампаний, акций и мероприятий","teacher":"Рябкова В.А., Чучалин В.В., Горячева О.А.","room":"108","building":"4","sourceText":""}
+    ]
+  },
+  "9594ffe22fa3f4c37ade441066fe63d4c9f09fe66b58de7734ea2a1c2727fba4": {
+    "9:42.02.01:41": [
+      {"date":"2026-12-28","time":"09:00","kind":"Consultation","subject":"Разработка и создание дизайна рекламной продукции","teacher":"Горячева О.А.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-29","time":"09:00","kind":"QualifyingExam","subject":"Разработка и создание дизайна рекламной продукции","teacher":"Кардаполова Е.В., Горячева О.А., Рябкова В.А.","room":"100","building":"4","sourceText":"","notation":"ЭкзКв"}
+    ]
+  },
+  "d535ea9ff2b8584a4f4ea9d5ad21f415aab4a072c1b999f84543234d47cf88d9": {
+    "9:38.02.08:11": [
+      {"date":"2026-12-16","time":"17:10","kind":"Consultation","subject":"Русский язык","teacher":"Огальцев А.С.","room":"214","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"13:40","kind":"Exam","subject":"Русский язык","teacher":"Огальцев А.С.","room":"302","building":"3","sourceText":""}
+    ],
+    "9:38.02.08:12": [
+      {"date":"2026-12-17","time":"17:10","kind":"Consultation","subject":"Русский язык","teacher":"Огальцев А.С.","room":"209","building":"3","sourceText":""},
+      {"date":"2026-12-19","time":"15:40","kind":"Consultation","subject":"Физика","teacher":"Бузмакова А.О.","room":"214","building":"3","sourceText":""},
+      {"date":"2026-12-22","time":"13:40","kind":"Exam","subject":"Физика","teacher":"Бузмакова А.О.","room":"209","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"15:30","kind":"Exam","subject":"Русский язык","teacher":"Огальцев А.С.","room":"302","building":"3","sourceText":""}
+    ]
+  },
+  "2585bfea929f3a8cb3b1b65f391a5591b3135c25d666358417ead272d8c53af0": {
+    "9:38.02.08:21": [
+      {"date":"2026-12-21","time":"09:50","kind":"Consultation","subject":"Организация и осуществление продаж","teacher":"Кузьмина А.В.","room":"115а","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"10:00","kind":"Exam","subject":"Организация и осуществление продаж","teacher":"Кузьмина А.В.","room":"206","building":"6","sourceText":""},
+      {"date":"2026-12-23","time":"12:00","kind":"Consultation","subject":"Элементы высшей математики","teacher":"Лещева А.Н.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"08:10","kind":"Exam","subject":"Элементы высшей математики","teacher":"Лещева А.Н.","room":"118","building":"4","sourceText":""}
+    ]
+  },
+  "774aee5e9688d128e932e37f1c1ab1e037d6b18e73ae286b36792cf41d79676a": {
+    "9:38.02.08:31": [
+      {"date":"2026-12-14","time":"08:10","kind":"Consultation","subject":"Организация торгово-сбытовой деятельности на внутреннем и внешнем рынках","teacher":"Кузьмина А.В.","room":"115","building":"4","sourceText":""},
+      {"date":"2026-12-14","time":"09:50","kind":"Consultation","subject":"Финансы, налоги и налогообложение","teacher":"Ильина С.В.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-15","time":"13:40","kind":"Exam","subject":"Организация торгово-сбытовой деятельности на внутреннем и внешнем рынках","teacher":"Кузьмина А.В.","room":"105","building":"3","sourceText":""},
+      {"date":"2026-12-16","time":"13:40","kind":"QualifyingConsultation","subject":"Осуществление продаж потребительских товаров и координация работы с клиентами","teacher":"Кузьмина А.В.","room":"115","building":"4","sourceText":""},
+      {"date":"2026-12-19","time":"09:50","kind":"QualifyingExam","subject":"Осуществление продаж потребительских товаров и координация работы с клиентами","teacher":"Кузьмина А.В., Кузьмин Е.В., Шампаров А.В.","room":"011","building":"2","sourceText":""},
+      {"date":"2026-12-21","time":"10:00","kind":"Exam","subject":"Финансы, налоги и налогообложение","teacher":"Ильина С.В.","room":"115","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"10:00","kind":"QualifyingConsultation","subject":"Организация и осуществление торговой деятельности","teacher":"Кузьмина А.В.","room":"115","building":"4","sourceText":""},
+      {"date":"2026-12-26","time":"12:00","kind":"QualifyingExam","subject":"Организация и осуществление торговой деятельности","teacher":"Кузьмина А.В., Кузьмин Е.В., Васильев Р.А.","room":"105","building":"3","sourceText":""}
+    ]
+  },
+  "156dc882b092b4130d7b03553cf2b9d225fe19e907bc3fd05fe016d04c6af175": {
+    "11:43.02.16:21": [
+      {"date":"2026-12-21","time":"13:00","kind":"Consultation","subject":"Предоставление туроператорских услуг","teacher":"Мерзлякова А.М.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"09:00","kind":"Exam","subject":"Предоставление туроператорских услуг","teacher":"Мерзлякова А.М.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"13:00","kind":"QualifyingConsultation","subject":"Предоставление туроператорских и турагентских услуг","teacher":"Мерзлякова А.М.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"17:10","kind":"QualifyingExam","subject":"Предоставление туроператорских и турагентских услуг","teacher":"Мерзлякова А.М., Голубева О.А., Стремоусова Е.В.","room":"100","building":"4","sourceText":""}
+    ]
+  },
+  "ff17808894b7db193b0b6da9eb08a3aa7e117fe3a34e929838d9e5bac5ea6ba4": {
+    "9:43.02.16:21": [
+      {"date":"2026-12-21","time":"09:50","kind":"Consultation","subject":"Сервисная деятельность в туризме и гостеприимстве","teacher":"Гай И.А.","room":"531","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"09:50","kind":"Exam","subject":"Сервисная деятельность в туризме и гостеприимстве","teacher":"Гай И.А.","room":"111","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"09:50","kind":"Consultation","subject":"Технология продаж","teacher":"Стремоусова Е.В.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-26","time":"08:10","kind":"Exam","subject":"Технология продаж","teacher":"Стремоусова Е.В.","room":"530","building":"4","sourceText":""}
+    ]
+  },
+  "19050b7fc8a38135cc5d6cbed51d7d30e14843b7b4f5c0c8073273b7b5096e2b": {
+    "9:43.02.16:22": [
+      {"date":"2026-12-21","time":"12:00","kind":"Consultation","subject":"Сервисная деятельность в туризме и гостеприимстве","teacher":"Гай И.А.","room":"531","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"12:00","kind":"Exam","subject":"Сервисная деятельность в туризме и гостеприимстве","teacher":"Гай И.А.","room":"111","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"10:50","kind":"Consultation","subject":"Технология продаж","teacher":"Стремоусова Е.В.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-26","time":"12:00","kind":"Exam","subject":"Технология продаж","teacher":"Стремоусова Е.В.","room":"530","building":"4","sourceText":""}
+    ]
+  },
+  "0c59fb4365d3970d23cf64c99ad01b88779e042a294d32770bbc2de25f9c1776": {
+    "9:43.02.16:23": [
+      {"date":"2026-12-21","time":"13:40","kind":"Consultation","subject":"Сервисная деятельность в туризме и гостеприимстве","teacher":"Гай И.А.","room":"531","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"13:40","kind":"Exam","subject":"Сервисная деятельность в туризме и гостеприимстве","teacher":"Гай И.А.","room":"111","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"11:50","kind":"Consultation","subject":"Технология продаж","teacher":"Стремоусова Е.В.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-26","time":"15:30","kind":"Exam","subject":"Технология продаж","teacher":"Стремоусова Е.В.","room":"530","building":"4","sourceText":""}
+    ]
+  },
+  "f3eb3b5f39fa00b772793270b207b51cf453173f469f00c9145c5a019abc25f9": {
+    "9:43.02.16:31": [
+      {"date":"2026-12-21","time":"14:00","kind":"Consultation","subject":"Предоставление туроператорских услуг","teacher":"Мерзлякова А.М.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"11:00","kind":"Exam","subject":"Предоставление туроператорских услуг","teacher":"Мерзлякова А.М.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"10:00","kind":"QualifyingConsultation","subject":"Предоставление туроператорских и турагентских услуг","teacher":"Мерзлякова А.М.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"08:10","kind":"QualifyingExam","subject":"Предоставление туроператорских и турагентских услуг","teacher":"Мерзлякова А.М., Маршак Е.Я., Стремоусова Е.В.","room":"100","building":"4","sourceText":""}
+    ]
+  },
+  "928c63427cfb260ad0ece2dfe9983597ce45a5ad8f54523ad6ae10fbaa8ab94d": {
+    "9:43.02.16:32": [
+      {"date":"2026-12-21","time":"15:00","kind":"Consultation","subject":"Предоставление туроператорских услуг","teacher":"Мерзлякова А.М.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"13:00","kind":"Exam","subject":"Предоставление туроператорских услуг","teacher":"Мерзлякова А.М.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"11:00","kind":"QualifyingConsultation","subject":"Предоставление туроператорских и турагентских услуг","teacher":"Мерзлякова А.М.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"12:00","kind":"QualifyingExam","subject":"Предоставление туроператорских и турагентских услуг","teacher":"Мерзлякова А.М., Маршак Е.Я., Стремоусова Е.В.","room":"100","building":"4","sourceText":""}
+    ]
+  },
+  "63b65b60332a910f979208f9daf740d9a904d710aa0c248c9e80477237928586": {
+    "9:43.02.16:33": [
+      {"date":"2026-12-21","time":"16:00","kind":"Consultation","subject":"Предоставление туроператорских услуг","teacher":"Мерзлякова А.М.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"15:00","kind":"Exam","subject":"Предоставление туроператорских услуг","teacher":"Мерзлякова А.М.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"12:00","kind":"QualifyingConsultation","subject":"Предоставление туроператорских и турагентских услуг","teacher":"Мерзлякова А.М.","room":"519а","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"15:30","kind":"QualifyingExam","subject":"Предоставление туроператорских и турагентских услуг","teacher":"Мерзлякова А.М., Маршак Е.Я., Стремоусова Е.В.","room":"100","building":"4","sourceText":""}
+    ]
+  },
+  "af8c403e88fc04748468fc74f9cae1ecc28d7ace56f8760341f9a76441e185ea": {
+    "9:38.02.01:11": [
+      {"date":"2026-12-18","time":"12:00","kind":"Consultation","subject":"Русский язык","teacher":"Огальцев А.С.","room":"209","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"09:50","kind":"Exam","subject":"Русский язык","teacher":"Огальцев А.С.","room":"209","building":"3","sourceText":""}
+    ]
+  },
+  "5b67cf342ee2298bdfba492b204166bb7f3424e99a1a51967ecbdf08e132fab8": {
+    "9:38.02.01:21": [
+      {"date":"2026-12-22","time":"08:10","kind":"Consultation","subject":"Математика","teacher":"Никитина М.В.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"08:10","kind":"Exam","subject":"Математика","teacher":"Никитина М.В.","room":"115","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"08:10","kind":"Consultation","subject":"Основы бухгалтерского учета","teacher":"Мальцева К.А.","room":"107","building":"3","sourceText":""},
+      {"date":"2026-12-26","time":"08:10","kind":"Exam","subject":"Основы бухгалтерского учета","teacher":"Мальцева К.А.","room":"107","building":"3","sourceText":""}
+    ]
+  },
+  "e436b9166f1b0749e93571a306cc3050fca9b650e299c25258a7a623ce140dae": {
+    "9:40.02.04:11": [
+      {"date":"2026-12-21","time":"09:50","kind":"Consultation","subject":"Русский язык","teacher":"Зверева А.П.","room":"208","building":"3","sourceText":""},
+      {"date":"2026-12-22","time":"09:50","kind":"Exam","subject":"Русский язык","teacher":"Зверева А.П.","room":"208","building":"3","sourceText":""},
+      {"date":"2026-12-23","time":"08:10","kind":"Consultation","subject":"Информатика","teacher":"Кощеева Е.В.","room":"214","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"08:10","kind":"Exam","subject":"Информатика","teacher":"Кощеева Е.В.","room":"105","building":"3","sourceText":""}
+    ],
+    "9:40.02.04:12": [
+      {"date":"2026-12-21","time":"12:00","kind":"Consultation","subject":"Русский язык","teacher":"Зверева А.П.","room":"208","building":"3","sourceText":""},
+      {"date":"2026-12-22","time":"12:00","kind":"Exam","subject":"Русский язык","teacher":"Зверева А.П.","room":"208","building":"3","sourceText":""},
+      {"date":"2026-12-23","time":"09:50","kind":"Consultation","subject":"Информатика","teacher":"Кощеева Е.В.","room":"214","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"09:50","kind":"Exam","subject":"Информатика","teacher":"Кощеева Е.В.","room":"105","building":"3","sourceText":""}
+    ],
+    "9:40.02.04:13": [
+      {"date":"2026-12-21","time":"12:00","kind":"Consultation","subject":"Русский язык","teacher":"Никонова Е.С.","room":"212","building":"3","sourceText":""},
+      {"date":"2026-12-22","time":"12:00","kind":"Exam","subject":"Русский язык","teacher":"Никонова Е.С.","room":"212","building":"3","sourceText":""},
+      {"date":"2026-12-23","time":"12:00","kind":"Consultation","subject":"Информатика","teacher":"Кощеева Е.В.","room":"214","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"12:00","kind":"Exam","subject":"Информатика","teacher":"Кощеева Е.В.","room":"105","building":"3","sourceText":""}
+    ]
+  },
+  "30e9e8604c69dfbdf422cbdba0fc0ff74840216408b6b986e7048d64db06282d": {
+    "11:40.02.04:11": [
+      {"date":"2026-12-24","time":"13:40","kind":"Consultation","subject":"Конституционное право России","teacher":"Шаутаева Р.Х.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-24","time":"15:30","kind":"Exam","subject":"Конституционное право России","teacher":"Шаутаева Р.Х.","room":"108","building":"4","sourceText":""}
+    ]
+  },
+  "fb54bf9f47b490debdd08662995f56ce3cd71fc2c0d49c3fccc8a233cb222f94": {
+    "9:40.02.04:21": [
+      {"date":"2026-12-21","time":"13:40","kind":"Consultation","subject":"Конституционное право России","teacher":"Кондаков А.С.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"15:30","kind":"Exam","subject":"Конституционное право России","teacher":"Кондаков А.С.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"17:10","kind":"Consultation","subject":"Судоустройство и правоохранительные органы","teacher":"Кондаков А.С.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-24","time":"08:10","kind":"Exam","subject":"Судоустройство и правоохранительные органы","teacher":"Кондаков А.С.","room":"115а","building":"4","sourceText":""},
+      {"date":"2026-12-24","time":"12:00","kind":"Exam","subject":"Судоустройство и правоохранительные органы","teacher":"Кондаков А.С.","room":"100","building":"4","sourceText":""}
+    ],
+    "9:40.02.04:22": [
+      {"date":"2026-12-21","time":"13:40","kind":"Consultation","subject":"Конституционное право России","teacher":"Кондаков А.С.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"08:10","kind":"Exam","subject":"Конституционное право России","teacher":"Кондаков А.С.","room":"121","building":"6","sourceText":""},
+      {"date":"2026-12-23","time":"17:10","kind":"Consultation","subject":"Судоустройство и правоохранительные органы","teacher":"Кондаков А.С.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-24","time":"13:40","kind":"Exam","subject":"Судоустройство и правоохранительные органы","teacher":"Кондаков А.С.","room":"115а","building":"4","sourceText":""},
+      {"date":"2026-12-24","time":"17:10","kind":"Exam","subject":"Судоустройство и правоохранительные органы","teacher":"Кондаков А.С.","room":"100","building":"4","sourceText":""}
+    ],
+    "9:40.02.04:23": [
+      {"date":"2026-12-21","time":"12:00","kind":"Consultation","subject":"Судоустройство и правоохранительные органы","teacher":"Кондаков А.С.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"12:00","kind":"Exam","subject":"Судоустройство и правоохранительные органы","teacher":"Кондаков А.С.","room":"115а","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"15:30","kind":"Exam","subject":"Судоустройство и правоохранительные органы","teacher":"Кондаков А.С.","room":"011","building":"2","sourceText":""},
+      {"date":"2026-12-25","time":"17:10","kind":"Consultation","subject":"Конституционное право России","teacher":"Васильев Р.А.","room":"115","building":"4","sourceText":""},
+      {"date":"2026-12-26","time":"09:50","kind":"Exam","subject":"Конституционное право России","teacher":"Васильев Р.А.","room":"115","building":"4","sourceText":""}
+    ]
+  },
+  "72a2e9b1f39c8461b4f4da23f628042d495af1a9d1c46cfccf37f39b69530bdd": {
+    "11:40.02.04:21": [
+      {"date":"2026-12-15","time":"17:10","kind":"Consultation","subject":"Уголовный процесс","teacher":"Лаптева Н.А.","room":"100","building":"4","sourceText":""},
+      {"date":"2026-12-16","time":"08:10","kind":"Exam","subject":"Уголовный процесс","teacher":"Лаптева Н.А.","room":"107","building":"3","sourceText":""},
+      {"date":"2026-12-17","time":"17:10","kind":"Consultation","subject":"Правоохранительная деятельность","teacher":"Шаутаева Р.Х.","room":"115а","building":"4","sourceText":""},
+      {"date":"2026-12-18","time":"13:40","kind":"QualifyingExam","subject":"Правоохранительная деятельность","teacher":"Кондаков А.С., Шаутаева Р.Х., Лаптева Н.А.","room":"206","building":"6","sourceText":""},
+      {"date":"2026-12-21","time":"12:00","kind":"Consultation","subject":"Семейное право","teacher":"Матросов Д.В.","room":"115","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"13:40","kind":"Exam","subject":"Семейное право","teacher":"Матросов Д.В.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-24","time":"13:40","kind":"Consultation","subject":"Криминалистика","teacher":"Соболев С.В.","room":"111","building":"4","sourceText":""},
+      {"date":"2026-12-26","time":"10:00","kind":"Exam","subject":"Криминалистика","teacher":"Соболев С.В.","room":"15а","building":"4","sourceText":""}
+    ]
+  },
+  "942efeab7d2db8ad2b260a4131591b3e22e84e2212e1f3b8575be2e3a07f62bd": {
+    "9:40.02.04:31": [
+      {"date":"2026-12-14","time":"09:50","kind":"Consultation","subject":"Уголовный процесс","teacher":"Лаптева Н.А.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-15","time":"09:50","kind":"Exam","subject":"Уголовный процесс","teacher":"Лаптева Н.А.","room":"011","building":"2","sourceText":""},
+      {"date":"2026-12-16","time":"15:30","kind":"Consultation","subject":"Правоохранительная деятельность","teacher":"Кондаков А.С.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-17","time":"13:40","kind":"QualifyingExam","subject":"Правоохранительная деятельность","teacher":"Кондаков А.С., Шаутаева Р.Х., Лаптева Н.А.","room":"011","building":"2","sourceText":""},
+      {"date":"2026-12-21","time":"08:10","kind":"Consultation","subject":"Семейное право","teacher":"Матросов Д.В.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"08:10","kind":"Exam","subject":"Семейное право","teacher":"Матросов Д.В.","room":"115","building":"4","sourceText":""},
+      {"date":"2026-12-24","time":"10:00","kind":"Consultation","subject":"Криминалистика","teacher":"Соболев С.В.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"10:00","kind":"Exam","subject":"Криминалистика","teacher":"Соболев С.В.","room":"121","building":"6","sourceText":""}
+    ],
+    "9:40.02.04:32": [
+      {"date":"2026-12-14","time":"09:50","kind":"Consultation","subject":"Уголовный процесс","teacher":"Лаптева Н.А.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-15","time":"13:40","kind":"Exam","subject":"Уголовный процесс","teacher":"Лаптева Н.А.","room":"107","building":"3","sourceText":""},
+      {"date":"2026-12-16","time":"15:30","kind":"Consultation","subject":"Правоохранительная деятельность","teacher":"Кондаков А.С.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-17","time":"17:10","kind":"QualifyingExam","subject":"Правоохранительная деятельность","teacher":"Кондаков А.С., Шаутаева Р.Х., Лаптева Н.А.","room":"011","building":"2","sourceText":""},
+      {"date":"2026-12-21","time":"08:10","kind":"Consultation","subject":"Семейное право","teacher":"Матросов Д.В.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"09:50","kind":"Exam","subject":"Семейное право","teacher":"Матросов Д.В.","room":"115","building":"4","sourceText":""},
+      {"date":"2026-12-24","time":"10:00","kind":"Consultation","subject":"Криминалистика","teacher":"Соболев С.В.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"13:00","kind":"Exam","subject":"Криминалистика","teacher":"Соболев С.В.","room":"121","building":"6","sourceText":""}
+    ],
+    "9:40.02.04:33": [
+      {"date":"2026-12-14","time":"12:00","kind":"Consultation","subject":"Уголовный процесс","teacher":"Лаптева Н.А.","room":"011","building":"2","sourceText":""},
+      {"date":"2026-12-14","time":"13:40","kind":"Exam","subject":"Уголовный процесс","teacher":"Лаптева Н.А.","room":"011","building":"2","sourceText":""},
+      {"date":"2026-12-16","time":"13:40","kind":"Consultation","subject":"Правоохранительная деятельность","teacher":"Лаптева Н.А.","room":"305","building":"3","sourceText":""},
+      {"date":"2026-12-18","time":"09:50","kind":"QualifyingExam","subject":"Правоохранительная деятельность","teacher":"Кондаков А.С., Шаутаева Р.Х., Лаптева Н.А.","room":"107","building":"3","sourceText":""},
+      {"date":"2026-12-21","time":"09:50","kind":"Consultation","subject":"Семейное право","teacher":"Матросов Д.В.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"12:00","kind":"Exam","subject":"Семейное право","teacher":"Матросов Д.В.","room":"115","building":"4","sourceText":""},
+      {"date":"2026-12-24","time":"12:00","kind":"Consultation","subject":"Криминалистика","teacher":"Соболев С.В.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"16:00","kind":"Exam","subject":"Криминалистика","teacher":"Соболев С.В.","room":"121","building":"6","sourceText":""}
+    ]
+  },
+  "65fe17e6910ea3b6204810d68203e6c446f745ccb317d292a33f94873382ed79": {
+    "11:27.02.04:21": [
+      {"date":"2026-12-18","time":"13:40","kind":"Consultation","subject":"Математика","teacher":"Нагорнова Е.В.","room":"115а","building":"4","sourceText":""},
+      {"date":"2026-12-21","time":"08:10","kind":"Exam","subject":"Математика","teacher":"Нагорнова Е.В.","room":"111","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"12:00","kind":"Consultation","subject":"Электротехника","teacher":"Шихова Н.А.","room":"243","building":"4","sourceText":""},
+      {"date":"2026-12-24","time":"13:40","kind":"Exam","subject":"Электротехника","teacher":"Шихова Н.А.","room":"115","building":"4","sourceText":""}
+    ]
+  },
+  "b4007f099c6eb2bc243b3cd19becbdd1fe8c9b70ef9fa6db980820846d87ae1f": {
+    "9:54.02.01:11": [
+      {"date":"2026-12-17","time":"12:00","kind":"Consultation","subject":"Русский язык","teacher":"Огальцев А.С.","room":"205","building":"3","sourceText":""},
+      {"date":"2026-12-21","time":"08:10","kind":"Consultation","subject":"Обществознание","teacher":"Тукбаева А.Д.","room":"205","building":"3","sourceText":""},
+      {"date":"2026-12-22","time":"08:10","kind":"Exam","subject":"Обществознание","teacher":"Тукбаева А.Д.","room":"205","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"12:00","kind":"Exam","subject":"Русский язык","teacher":"Огальцев А.С.","room":"205","building":"3","sourceText":""}
+    ],
+    "9:54.02.01:12": [
+      {"date":"2026-12-14","time":"15:30","kind":"Consultation","subject":"Русский язык","teacher":"Огальцев А.С.","room":"205","building":"3","sourceText":""},
+      {"date":"2026-12-21","time":"12:00","kind":"Exam","subject":"Русский язык","teacher":"Огальцев А.С.","room":"205","building":"3","sourceText":""},
+      {"date":"2026-12-23","time":"16:00","kind":"Consultation","subject":"Обществознание","teacher":"Васильева Н.Е.","room":"205","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"15:30","kind":"Exam","subject":"Обществознание","teacher":"Васильева Н.Е.","room":"205","building":"3","sourceText":""}
+    ]
+  },
+  "1dd28251bb40f9476e528b28428f563c5e10cebacabc40c56bade470dce9f1ff": {
+    "9:20.02.04:11": [
+      {"date":"2026-12-25","time":"08:10","kind":"Consultation","subject":"Информатика","teacher":"Колотова Ю.А.","room":"213","building":"3","sourceText":""},
+      {"date":"2026-12-26","time":"09:50","kind":"Exam","subject":"Информатика","teacher":"Колотова Ю.А.","room":"202","building":"3","sourceText":""}
+    ],
+    "9:20.02.04:12": [
+      {"date":"2026-12-25","time":"09:50","kind":"Consultation","subject":"Информатика","teacher":"Колотова Ю.А.","room":"213","building":"3","sourceText":""},
+      {"date":"2026-12-26","time":"12:00","kind":"Exam","subject":"Информатика","teacher":"Колотова Ю.А.","room":"202","building":"3","sourceText":""}
+    ]
+  },
+  "d790003a0ffae2b5f289fb1065fb576670443b385397f98c4cba582c37ba63b9": {
+    "9:20.02.04:21": [
+      {"date":"2026-12-21","time":"08:10","kind":"Consultation","subject":"Математика","teacher":"Зигангирова Н.Р.","room":"243","building":"6","sourceText":""},
+      {"date":"2026-12-22","time":"08:10","kind":"Exam","subject":"Математика","teacher":"Зигангирова Н.Р.","room":"243","building":"6","sourceText":""},
+      {"date":"2026-12-24","time":"08:10","kind":"Consultation","subject":"Здания и сооружения","teacher":"Иванов А.А.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"08:10","kind":"Exam","subject":"Здания и сооружения","teacher":"Иванов А.А.","room":"243","building":"4","sourceText":""}
+    ],
+    "9:20.02.04:22": [
+      {"date":"2026-12-21","time":"08:10","kind":"Consultation","subject":"Математика","teacher":"Зигангирова Н.Р.","room":"243","building":"6","sourceText":""},
+      {"date":"2026-12-22","time":"09:50","kind":"Exam","subject":"Математика","teacher":"Зигангирова Н.Р.","room":"243","building":"6","sourceText":""},
+      {"date":"2026-12-24","time":"08:10","kind":"Consultation","subject":"Здания и сооружения","teacher":"Иванов А.А.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"09:50","kind":"Exam","subject":"Здания и сооружения","teacher":"Иванов А.А.","room":"243","building":"4","sourceText":""}
+    ]
+  },
+  "5bda5083d7e79175e82a70d3f576a5efc0bb76745372916b700ae741ed46f44f": {
+    "11:20.02.04:31": [
+      {"date":"2026-12-22","time":"09:50","kind":"Consultation","subject":"Пожарно-техническая подготовка","teacher":"Захаров И.М.","room":"Пойма","building":null,"sourceText":""},
+      {"date":"2026-12-23","time":"09:50","kind":"Exam","subject":"Пожарно-техническая подготовка","teacher":"Захаров И.М.","room":"Пойма","building":null,"sourceText":""},
+      {"date":"2026-12-25","time":"12:00","kind":"QualifyingConsultation","subject":"Выполнение работ по одной или нескольким профессиям рабочих, должностям служащих","teacher":"Иванов А.А.","room":"243","building":"4","sourceText":""},
+      {"date":"2026-12-26","time":"09:50","kind":"QualifyingExam","subject":"Выполнение работ по одной или нескольким профессиям рабочих, должностям служащих","teacher":"Иванов А.А., Русских Е.В., Захаров И.М.","room":"111","building":"4","sourceText":""}
+    ]
+  },
+  "be172f5fe2dfb26abb2f79d260ccf9fba182048df33df93af0f0c196308bac8e": {
+    "11:21.02.01:11": [
+      {"date":"2026-12-23","time":"09:50","kind":"Consultation","subject":"Геология","teacher":"Попцов А.С.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"09:50","kind":"Exam","subject":"Геология","teacher":"Попцов А.С.","room":"118","building":"4","sourceText":""}
+    ]
+  },
+  "17e8290dbce3fd44498be24847792786ae2cd4aa6e3954f0c7ed4da3b2e639f6": {
+    "9:21.02.01:21": [
+      {"date":"2026-12-25","sourceDate":"25.12.2025","time":"17:40","kind":"Consultation","subject":"Геология","teacher":"Ромашко А.Д.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-21","time":"08:10","kind":"Consultation","subject":"Техническая механика","teacher":"Наговицына И.В.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-22","time":"08:10","kind":"Exam","subject":"Техническая механика","teacher":"Наговицына И.В.","room":"115а","building":"4","sourceText":""},
+      {"date":"2026-12-26","time":"08:10","kind":"Exam","subject":"Геология","teacher":"Ромашко А.Д.","room":"108","building":"4","sourceText":""}
+    ],
+    "9:21.02.01:22": [
+      {"date":"2026-12-25","sourceDate":"25.12.2025","time":"17:40","kind":"Consultation","subject":"Геология","teacher":"Ромашко А.Д.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-21","time":"08:10","kind":"Consultation","subject":"Техническая механика","teacher":"Наговицына И.В.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-22","time":"09:50","kind":"Exam","subject":"Техническая механика","teacher":"Наговицына И.В.","room":"115а","building":"4","sourceText":""},
+      {"date":"2026-12-26","time":"09:50","kind":"Exam","subject":"Геология","teacher":"Ромашко А.Д.","room":"108","building":"4","sourceText":""}
+    ],
+    "9:21.02.01:23": [
+      {"date":"2026-12-25","sourceDate":"25.12.2025","time":null,"kind":"Consultation","subject":"Геология","teacher":"Ромашко А.Д.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-21","time":"08:10","kind":"Consultation","subject":"Техническая механика","teacher":"Наговицына И.В.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-22","time":"12:00","kind":"Exam","subject":"Техническая механика","teacher":"Наговицына И.В.","room":"115а","building":"4","sourceText":""},
+      {"date":"2026-12-26","time":"12:00","kind":"Exam","subject":"Геология","teacher":"Ромашко А.Д.","room":"108","building":"4","sourceText":""}
+    ]
+  },
+  "cbced071809c9483d8b6cf0719926af5c1a3f4d940175577f5085d1125e89604": {
+    "11:21.02.01:21": [
+      {"date":"2026-12-21","time":"15:30","kind":"QualifyingConsultation","subject":"Обеспечение технологического процесса разработки нефтяных и газовых месторождений","teacher":"Корепанов Ю.Л.","room":"115","building":"2","sourceText":""},
+      {"date":"2026-12-22","time":"15:30","kind":"QualifyingConsultation","subject":"Обеспечение работы основного и вспомогательного оборудования для добычи нефти и газа","teacher":"Чечет Д.С.","room":"212а","building":"6","sourceText":""},
+      {"date":"2026-12-23","time":"17:10","kind":"QualifyingExam","subject":"Обеспечение технологического процесса разработки нефтяных и газовых месторождений","teacher":"Чечет Д.С., Корепанов Ю.Л., Сибгатуллин М.М.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"13:40","kind":"QualifyingExam","subject":"Обеспечение работы основного и вспомогательного оборудования для добычи нефти и газа","teacher":"Чечет Д.С., Корепанов Ю.Л., Сибгатуллин М.М.","room":"130","building":"2","sourceText":""}
+    ]
+  },
+  "f9f3a55774086d8fe988192e226ee9e5812618a3c365831991d96830d51070ff": {
+    "9:21.02.01:31": [
+      {"date":"2026-12-21","time":"12:00","kind":"Consultation","subject":"Электротехника и электроника","teacher":"Мазец В.К.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-22","time":"12:00","kind":"Exam","subject":"Электротехника и электроника","teacher":"Мазец В.К.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-23","time":"09:50","kind":"QualifyingConsultation","subject":"Обеспечение технологического процесса разработки нефтяных и газовых месторождений","teacher":"Чечет Д.С.","room":"243","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"08:10","kind":"QualifyingExam","subject":"Обеспечение технологического процесса разработки нефтяных и газовых месторождений","teacher":"Чечет Д.С., Корепанов Ю.Л., Сибгатуллин М.М.","room":"130","building":"2","sourceText":""}
+    ],
+    "9:21.02.01:32": [
+      {"date":"2026-12-21","time":"12:00","kind":"Consultation","subject":"Электротехника и электроника","teacher":"Мазец В.К.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-22","time":"13:40","kind":"Exam","subject":"Электротехника и электроника","teacher":"Мазец В.К.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-23","time":"09:50","kind":"QualifyingConsultation","subject":"Обеспечение технологического процесса разработки нефтяных и газовых месторождений","teacher":"Чечет Д.С.","room":"243","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"09:50","kind":"QualifyingExam","subject":"Обеспечение технологического процесса разработки нефтяных и газовых месторождений","teacher":"Чечет Д.С., Корепанов Ю.Л., Сибгатуллин М.М.","room":"130","building":"2","sourceText":""}
+    ],
+    "9:21.02.01:33": [
+      {"date":"2026-12-21","time":"12:00","kind":"Consultation","subject":"Электротехника и электроника","teacher":"Мазец В.К.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-22","time":"15:30","kind":"Exam","subject":"Электротехника и электроника","teacher":"Мазец В.К.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-23","time":"12:00","kind":"QualifyingConsultation","subject":"Обеспечение технологического процесса разработки нефтяных и газовых месторождений","teacher":"Чечет Д.С.","room":"243","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"12:00","kind":"QualifyingExam","subject":"Обеспечение технологического процесса разработки нефтяных и газовых месторождений","teacher":"Чечет Д.С., Корепанов Ю.Л., Сибгатуллин М.М.","room":"130","building":"2","sourceText":""}
+    ]
+  },
+  "cb3e4e156e5e22fd8d0f325cbc5a47b812afc151281b69d3c62492cfba19c3f6": {
+    "11:21.02.01:31": [
+      {"date":"2026-12-21","time":"17:10","kind":"Consultation","subject":"Охрана труда","teacher":"Щепин П.А.","room":"108","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"15:30","kind":"Exam","subject":"Охрана труда","teacher":"Щепин П.А.","room":"115","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"13:40","kind":"QualifyingConsultation","subject":"Выполнение работ по одной или нескольким профессиям рабочих, должностям служащих","teacher":"Дериглазов К.А.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"15:30","kind":"QualifyingExam","subject":"Выполнение работ по одной или нескольким профессиям рабочих, должностям служащих","teacher":"Дериглазов К.А., Корепанов Ю.Л., Родионов П.Г.","room":"118","building":"4","sourceText":""}
+    ]
+  },
+  "3b2cdd5f695e3343c4c6abdd170e71129f10608abfd3303570c09e860aef3d88": {
+    "9:21.02.01:41": [
+      {"date":"2026-12-25","time":"09:50","kind":"QualifyingConsultation","subject":"Выполнение работ по одной или нескольким профессиям рабочих, должностям служащих","teacher":"Красноперова С.А.","room":"115","building":"2","sourceText":""},
+      {"date":"2026-12-26","time":"08:10","kind":"QualifyingExam","subject":"Выполнение работ по одной или нескольким профессиям рабочих, должностям служащих","teacher":"Красноперова С.А., Хлуденева Д.И., Хлуденев Д.А.","room":"118","building":"4","sourceText":""}
+    ],
+    "9:21.02.01:42": [
+      {"date":"2026-12-25","time":"09:50","kind":"QualifyingConsultation","subject":"Выполнение работ по одной или нескольким профессиям рабочих, должностям служащих","teacher":"Красноперова С.А.","room":"115","building":"2","sourceText":""},
+      {"date":"2026-12-26","time":"09:50","kind":"QualifyingExam","subject":"Выполнение работ по одной или нескольким профессиям рабочих, должностям служащих","teacher":"Красноперова С.А., Хлуденева Д.И., Хлуденев Д.А.","room":"118","building":"4","sourceText":""}
+    ],
+    "9:21.02.01:43": [
+      {"date":"2026-12-25","time":"09:50","kind":"QualifyingConsultation","subject":"Выполнение работ по одной или нескольким профессиям рабочих, должностям служащих","teacher":"Красноперова С.А.","room":"115","building":"2","sourceText":""},
+      {"date":"2026-12-26","time":"12:00","kind":"QualifyingExam","subject":"Выполнение работ по одной или нескольким профессиям рабочих, должностям служащих","teacher":"Красноперова С.А., Хлуденева Д.И., Хлуденев Д.А.","room":"118","building":"4","sourceText":""}
+    ],
+    "9:21.02.01:44": [
+      {"date":"2026-12-25","time":"09:50","kind":"QualifyingConsultation","subject":"Выполнение работ по одной или нескольким профессиям рабочих, должностям служащих","teacher":"Красноперова С.А.","room":"115","building":"2","sourceText":""},
+      {"date":"2026-12-26","time":"13:40","kind":"QualifyingExam","subject":"Выполнение работ по одной или нескольким профессиям рабочих, должностям служащих","teacher":"Красноперова С.А., Хлуденева Д.И., Хлуденев Д.А.","room":"118","building":"4","sourceText":""}
+    ]
+  },
+  "cdaf81963199fdd3fc2d04882d1bd87458ed4bd60a0b4f2fc8c70c641879c4ca": {
+    "9:21.02.01:11": [
+      {"date":"2026-12-21","time":"13:40","kind":"Consultation","subject":"Информатика","teacher":"Кубишина С.О.","room":null,"building":null,"sourceText":""},
+      {"date":"2026-12-23","time":"09:50","kind":"Consultation","subject":"Информатика","teacher":"Кубишина С.О.","room":"105","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"09:50","kind":"Consultation","subject":"Русский язык","teacher":"Викулова Д.Ф.","room":"101","building":"3","sourceText":""},
+      {"date":"2026-12-26","time":"09:50","kind":"Exam","subject":"Русский язык","teacher":"Викулова Д.Ф.","room":"101","building":"3","sourceText":""}
+    ],
+    "9:21.02.01:12": [
+      {"date":"2026-12-21","time":"15:30","kind":"Consultation","subject":"Информатика","teacher":"Кубишина С.О.","room":null,"building":null,"sourceText":""},
+      {"date":"2026-12-23","time":"12:00","kind":"Consultation","subject":"Информатика","teacher":"Кубишина С.О.","room":"105","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"12:00","kind":"Consultation","subject":"Русский язык","teacher":"Викулова Д.Ф.","room":"101","building":"3","sourceText":""},
+      {"date":"2026-12-26","time":"12:00","kind":"Exam","subject":"Русский язык","teacher":"Викулова Д.Ф.","room":"101","building":"3","sourceText":""}
+    ]
+  },
+  "e50402fc0ff8a3cf5cbf60fea092966b8b3565127fd9e4557ee3723df181dbd0": {
+    "9:21.02.01:13": [
+      {"date":"2026-12-21","time":"08:10","kind":"Consultation","subject":"Русский язык","teacher":"Викулова Д.Ф.","room":"104","building":"3","sourceText":""},
+      {"date":"2026-12-22","time":"08:10","kind":"Exam","subject":"Русский язык","teacher":"Викулова Д.Ф.","room":"104","building":"3","sourceText":""},
+      {"date":"2026-12-24","time":"09:50","kind":"Consultation","subject":"Информатика","teacher":"Кубишина С.О.","room":null,"building":null,"sourceText":""},
+      {"date":"2026-12-25","time":"09:50","kind":"Consultation","subject":"Информатика","teacher":"Кубишина С.О.","room":"106","building":"3","sourceText":""}
+    ],
+    "9:21.02.01:14": [
+      {"date":"2026-12-21","time":"09:50","kind":"Consultation","subject":"Русский язык","teacher":"Викулова Д.Ф.","room":"104","building":"4","sourceText":""},
+      {"date":"2026-12-22","time":"09:50","kind":"Exam","subject":"Русский язык","teacher":"Викулова Д.Ф.","room":"104","building":"3","sourceText":""},
+      {"date":"2026-12-24","time":"09:50","kind":"Consultation","subject":"Информатика","teacher":"Кубишина С.О.","room":null,"building":null,"sourceText":""},
+      {"date":"2026-12-25","time":"09:50","kind":"Consultation","subject":"Информатика","teacher":"Кубишина С.О.","room":"106","building":"3","sourceText":""}
+    ]
+  },
+  "99995185dae67381a5e557ba46ec5b9fbdd60fa493ad21d6ba4bea3644f3cb92": {
+    "9:42.02.01:11": [
+      {"date":"2026-12-23","time":"15:30","kind":"Consultation","subject":"Информатика","teacher":"Демина Н.С.","room":"105","building":"3","sourceText":""},
+      {"date":"2026-12-24","time":"15:30","kind":"Exam","subject":"Информатика","teacher":"Демина Н.С.","room":"105","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"09:50","kind":"Consultation","subject":"Русский язык","teacher":"Зверева А.П.","room":"208","building":"3","sourceText":""},
+      {"date":"2026-12-26","time":"09:50","kind":"Exam","subject":"Русский язык","teacher":"Зверева А.П.","room":"208","building":"3","sourceText":""}
+    ]
+  },
+  "36204c97a35f6a56eb277233dab7a6e466c44ce7a0031a67a8de792425608879": {
+    "9:09.02.06:11": [
+      {"date":"2026-12-21","time":"09:50","kind":"Consultation","subject":"Информатика","teacher":"Кубишина С.О.","room":"101","building":"3","sourceText":""},
+      {"date":"2026-12-22","time":"09:50","kind":"Exam","subject":"Информатика","teacher":"Кубишина С.О.","room":"302","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"08:10","kind":"Consultation","subject":"Русский язык","teacher":"Викулова Д.Ф.","room":"101","building":"3","sourceText":""},
+      {"date":"2026-12-26","time":"08:10","kind":"Exam","subject":"Русский язык","teacher":"Викулова Д.Ф.","room":"101","building":"3","sourceText":""}
+    ],
+    "9:09.02.06:12": [
+      {"date":"2026-12-21","time":"12:00","kind":"Consultation","subject":"Информатика","teacher":"Кубишина С.О.","room":"101","building":"3","sourceText":""},
+      {"date":"2026-12-22","time":"12:00","kind":"Exam","subject":"Информатика","teacher":"Кубишина С.О.","room":"302","building":"3","sourceText":""},
+      {"date":"2026-12-24","time":"08:10","kind":"Consultation","subject":"Русский язык","teacher":"Зверева А.П.","room":"209","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"08:10","kind":"Exam","subject":"Русский язык","teacher":"Зверева А.П.","room":"304","building":"3","sourceText":""}
+    ],
+    "9:09.02.06:13": [
+      {"date":"2026-12-21","time":"17:10","kind":"Consultation","subject":"Информатика","teacher":"Ипатов П.С.","room":"304","building":"3","sourceText":""},
+      {"date":"2026-12-23","time":"15:30","kind":"Exam","subject":"Информатика","teacher":"Ипатов П.С.","room":"106","building":"3","sourceText":""},
+      {"date":"2026-12-24","time":"09:50","kind":"Consultation","subject":"Русский язык","teacher":"Зверева А.П.","room":"209","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"09:50","kind":"Exam","subject":"Русский язык","teacher":"Зверева А.П.","room":"304","building":"3","sourceText":""}
+    ]
+  },
+  "236f06761423471e5feaff380281afd7b39abdb3eed0a31e9af8c1a7cb9d8836": {
+    "9:09.02.06:21": [
+      {"date":"2026-12-18","time":"09:50","kind":"Consultation","subject":"Операционные системы и среды","teacher":"Булдакова Т.В.","room":"115","building":"2","sourceText":""},
+      {"date":"2026-12-18","time":"12:00","kind":"Consultation","subject":"Архитектура аппаратных средств","teacher":"Булдакова Т.В.","room":"115","building":"2","sourceText":""},
+      {"date":"2026-12-21","time":"08:10","kind":"Exam","subject":"Операционные системы и среды","teacher":"Булдакова Т.В.","room":"011","building":"2","sourceText":""},
+      {"date":"2026-12-24","time":"09:50","kind":"Exam","subject":"Архитектура аппаратных средств","teacher":"Булдакова Т.В.","room":"118","building":"4","sourceText":""}
+    ],
+    "9:09.02.06:22": [
+      {"date":"2026-12-18","time":"09:50","kind":"Consultation","subject":"Операционные системы и среды","teacher":"Булдакова Т.В.","room":"115","building":"2","sourceText":""},
+      {"date":"2026-12-18","time":"12:00","kind":"Consultation","subject":"Архитектура аппаратных средств","teacher":"Булдакова Т.В.","room":"115","building":"2","sourceText":""},
+      {"date":"2026-12-21","time":"12:00","kind":"Exam","subject":"Операционные системы и среды","teacher":"Булдакова Т.В.","room":"011","building":"2","sourceText":""},
+      {"date":"2026-12-24","time":null,"kind":"Exam","subject":"Архитектура аппаратных средств","teacher":"Булдакова Т.В.","room":"118","building":"4","sourceText":""}
+    ]
+  },
+  "ea76494fbb932b320bf4cd19f30bd36c279f41c9d3cf8e0dc67f70ee77c4885a": {
+    "9:09.02.06:41": [
+      {"date":"2026-12-16","time":"09:50","kind":"Consultation","subject":"Эксплуатация объектов сетевой инфраструктуры","teacher":"Жуйков В.Н.","room":"100","building":"4","sourceText":""},
+      {"date":"2026-12-21","time":"17:10","kind":"Consultation","subject":"Организация сетевого администрирования","teacher":"Ветошкин В.А.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"09:00","kind":"Exam","subject":"Эксплуатация объектов сетевой инфраструктуры","teacher":"Жуйков В.Н.","room":"100","building":"4","sourceText":""},
+      {"date":"2026-12-26","time":"09:50","kind":"Exam","subject":"Организация сетевого администрирования","teacher":"Ветошкин В.А.","room":"206","building":"6","sourceText":""}
+    ],
+    "9:09.02.06:42": [
+      {"date":"2026-12-16","time":"09:50","kind":"Consultation","subject":"Эксплуатация объектов сетевой инфраструктуры","teacher":"Жуйков В.Н.","room":"100","building":"4","sourceText":""},
+      {"date":"2026-12-21","time":"17:10","kind":"Consultation","subject":"Организация сетевого администрирования","teacher":"Ветошкин В.А.","room":"118","building":"4","sourceText":""},
+      {"date":"2026-12-23","time":"13:00","kind":"Exam","subject":"Эксплуатация объектов сетевой инфраструктуры","teacher":"Жуйков В.Н.","room":"100","building":"4","sourceText":""},
+      {"date":"2026-12-25","time":"17:10","kind":"Exam","subject":"Организация сетевого администрирования","teacher":"Ветошкин В.А.","room":"206","building":"6","sourceText":""}
+    ]
+  },
+  "b13dc78c27d2bae878222066d721be9b0c62e398e898891b61bc3138c07b6e5a": {
+    "9:09.02.06:31": [
+      {"date":"2026-12-22","time":"17:10","kind":"Consultation","subject":"Администрирование сетевых операционных систем","teacher":"Лекомцев А.В.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-26","time":"08:10","kind":"Exam","subject":"Администрирование сетевых операционных систем","teacher":"Лекомцев А.В.","room":"011","building":"2","sourceText":""}
+    ],
+    "9:09.02.06:32": [
+      {"date":"2026-12-22","time":"17:10","kind":"Consultation","subject":"Администрирование сетевых операционных систем","teacher":"Лекомцев А.В.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-26","time":"09:50","kind":"Exam","subject":"Администрирование сетевых операционных систем","teacher":"Лекомцев А.В.","room":"011","building":"2","sourceText":""}
+    ]
+  },
+  "cee142408e8e318cbc15779a4f87a591d283c8e4b8c5cd194aa64e4bdcc6e41d": {
+    "9:09.02.06:33": [
+      {"date":"2026-12-22","time":"17:10","kind":"Consultation","subject":"Администрирование сетевых операционных систем","teacher":"Лекомцев А.В.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-26","time":"12:00","kind":"Exam","subject":"Администрирование сетевых операционных систем","teacher":"Лекомцев А.В.","room":"011","building":"2","sourceText":""}
+    ],
+    "9:09.02.06:34": [
+      {"date":"2026-12-22","time":"17:10","kind":"Consultation","subject":"Администрирование сетевых операционных систем","teacher":"Лекомцев А.В.","room":"130","building":"2","sourceText":""},
+      {"date":"2026-12-26","time":"13:40","kind":"Exam","subject":"Администрирование сетевых операционных систем","teacher":"Лекомцев А.В.","room":"011","building":"2","sourceText":""}
+    ]
+  },
+  "a8ee7fcfcad49578bee04322eefe64ccf33efec4db1bf07f30cb0c243c58105a": {
+    "9:43.02.16:11": [
+      {"date":"2026-12-15","time":"17:10","kind":"Consultation","subject":"Русский язык","teacher":"Огальцев А.С.","room":"214","building":"3","sourceText":""},
+      {"date":"2026-12-21","time":"10:00","kind":"Exam","subject":"Русский язык","teacher":"Огальцев А.С.","room":"205","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"12:00","kind":"Consultation","subject":"Информатика","teacher":"Зыков С.Н.","room":"214","building":"3","sourceText":""},
+      {"date":"2026-12-26","time":"12:00","kind":"Exam","subject":"Информатика","teacher":"Зыков С.Н.","room":"413","building":"6","sourceText":""}
+    ],
+    "9:43.02.16:12": [
+      {"date":"2026-12-21","time":"09:00","kind":"Consultation","subject":"Информатика","teacher":"Лещева А.Н.","room":"213","building":"3","sourceText":""},
+      {"date":"2026-12-22","time":"09:00","kind":"Exam","subject":"Информатика","teacher":"Лещева А.Н.","room":"106","building":"3","sourceText":""},
+      {"date":"2026-12-24","time":"08:10","kind":"Consultation","subject":"Русский язык","teacher":"Осотова О.М.","room":"302","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"08:10","kind":"Exam","subject":"Русский язык","teacher":"Осотова О.М.","room":"302","building":"3","sourceText":""}
+    ],
+    "9:43.02.16:13": [
+      {"date":"2026-12-15","time":"09:50","kind":"Consultation","subject":"Русский язык","teacher":"Огальцев А.С.","room":"104","building":"3","sourceText":""},
+      {"date":"2026-12-21","time":"13:40","kind":"Exam","subject":"Русский язык","teacher":"Огальцев А.С.","room":"205","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"09:50","kind":"Consultation","subject":"Информатика","teacher":"Зыков С.Н.","room":"104","building":"3","sourceText":""},
+      {"date":"2026-12-26","time":"08:10","kind":"Exam","subject":"Информатика","teacher":"Зыков С.Н.","room":"413","building":"6","sourceText":""}
+    ]
+  },
+  "735ee8968d6844fbbd315fb07bbc985e07f798fd2724b10666cc618f6a66b930": {
+    "9:49.02.01:11": [
+      {"date":"2026-12-16","time":"09:50","kind":"Consultation","subject":"Русский язык","teacher":"Огальцев А.С.","room":"305","building":"3","sourceText":""},
+      {"date":"2026-12-21","time":"15:30","kind":"Exam","subject":"Русский язык","teacher":"Огальцев А.С.","room":"305","building":"3","sourceText":""},
+      {"date":"2026-12-24","time":"12:00","kind":"Consultation","subject":"Обществознание","teacher":"Бегунков М.С.","room":"305","building":"3","sourceText":""},
+      {"date":"2026-12-25","time":"12:00","kind":"Exam","subject":"Обществознание","teacher":"Бегунков М.С.","room":"305","building":"3","sourceText":""}
+    ]
+  },
+  "bb34a926b34a855b91c61d1e94db44888020686c35909b56d737f6011dc2d0eb": {
+    "9:49.02.01:21": [
+      {"date":"2026-12-22","time":"12:00","kind":"Consultation","subject":"Математические методы решения профессиональных задач","teacher":"Никитина М.В.","room":"121","building":"6","sourceText":""},
+      {"date":"2026-12-23","time":"12:00","kind":"Exam","subject":"Математические методы решения профессиональных задач","teacher":"Никитина М.В.","room":"212а","building":"6","sourceText":""},
+      {"date":"2026-12-25","time":null,"kind":"Consultation","subject":"Основы биомеханики","teacher":"Дмитриев О.Б.","room":"212а","building":"6","sourceText":""},
+      {"date":"2026-12-26","time":"08:10","kind":"Exam","subject":"Основы биомеханики","teacher":"Дмитриев О.Б.","room":"212а","building":"6","sourceText":""}
+    ]
+  }
+}

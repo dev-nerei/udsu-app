@@ -1,0 +1,12 @@
+{
+  "name": "udsu-refresh",
+  "main": "refresh.mjs",
+  "compatibility_date": "2026-03-01",
+  "workers_dev": true,
+  "triggers": {"crons":["*/30 * * * *"]},
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [{"name": "REFRESH", "class_name": "RefreshGate"}]
+  },
+  "migrations": [{"tag":"v1","new_sqlite_classes":["RefreshGate"]}]
+}
